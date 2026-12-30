@@ -12,6 +12,6 @@ export default async function Header() {
       {user ? <>
         <Link href={user.role === "admin" ? "/admin" : "/dashboard"}>{user.role === "admin" ? <ShieldCheck size={16} aria-hidden="true" /> : <LayoutDashboard size={16} aria-hidden="true" />} {user.role === "admin" ? "Admin" : "Dashboard"}</Link>
         <form action={logout}><button className="linkButton" type="submit">Log out</button></form>
-      </> : <><Link href="/login">Log in</Link><Link className="button small" href="/signup"><Heart size={16} aria-hidden="true" /> Start page</Link></>}
+      </> : <><Link href="/login">Log in</Link><Link className="button small" href="/signup">Sign up</Link></>}
     </nav></div></header>;
 }
