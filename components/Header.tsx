@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Heart, LayoutDashboard, ShieldCheck, Compass } from "lucide-react";
 import { currentUser } from "@/lib/auth";
 import { logout } from "@/lib/actions";
 export default async function Header() {
   const user = await currentUser();
   return <header className="header"><div className="container headerRow">
-    <Link className="wordmark" href="/" aria-label="TipDao home">TipDao<span className="dot" aria-hidden="true" /></Link>
+    <Link className="wordmark" href="/" aria-label="Tipdao home"><Image src="/logo-icon.png" alt="" width={36} height={47} priority />Tipdao</Link>
     <nav className="nav" aria-label="Main">
       <Link href="/explore"><Compass size={16} aria-hidden="true" /> Explore</Link>
       {user ? <>

@@ -1,80 +1,101 @@
 <div align="center">
 
-# TipDao
+<img src="public/logo.png" width="220" alt="Tipdao logo" />
+
+# Tipdao
 
 **Support Bangladeshi creators with bKash, Nagad and Rocket.**
 
-Featured-message support, digital shop, locked posts and 30-day memberships in one simple creator page.
+Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products, locked posts and 30-day memberships. Supporters pay with mobile banking, admin verifies the payment, and creators request payout after a clear 72-hour hold.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)
-![Postgres](https://img.shields.io/badge/Postgres-Neon-0b6b4f)
-![Status](https://img.shields.io/badge/status-candidate-f5b301)
+![Next.js](https://img.shields.io/badge/Next.js-16-1F1A16)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-C55F36)
+![Postgres](https://img.shields.io/badge/Postgres-Neon_ready-1F1A16)
+![Status](https://img.shields.io/badge/status-candidate-E07A52)
+
+**Links:** [Target site: tipdao.vercel.app](https://tipdao.vercel.app) · [Repository](https://github.com/SudiptoKumar/TipDao)
+
+Deployment status: candidate. The Vercel project and database env setup are pending owner setup, so the target link is not claimed live yet.
 
 </div>
 
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/home-phone.png" width="260" alt="TipDao home on phone" />
-  <img src="screenshots/creator-phone.png" width="260" alt="TipDao creator page on phone" />
-</p>
-
-<p align="center">
-  <img src="screenshots/home-desktop.png" width="720" alt="TipDao home on desktop" />
+  <img src="screenshots/home-phone.png" width="240" alt="Tipdao home on phone" />
+  <img src="screenshots/creator-phone.png" width="240" alt="Tipdao creator page on phone" />
+  <img src="screenshots/home-desktop.png" width="520" alt="Tipdao home on desktop" />
 </p>
 
 ## Features
 
 - Creator page at `/username` with bio, category and followers
 - Guest featured-message support, no supporter account needed
-- Manual mobile banking proof flow: supporter submits method, sender number and transaction ID; payment stays pending until admin verifies the wallet
+- Manual mobile banking proof flow with pending verification state
 - Supporter wall with approved messages only
 - Digital shop with delivery after payment approval and expiring download link
 - Locked members-only posts
 - 30-day membership pass with manual renewal and member access code
-- Creator dashboard with pending, 72-hour hold, available and paid balances
+- Creator dashboard with pending, hold, available and paid balances
 - Clear fee breakdown on every payment
-- Payout request to bKash, Nagad or Rocket, minimum 500 BDT
-- Admin panel with transactions by creator profile, search, approve, hold, reject and payout queue with proof transaction ID
+- Payout request to bKash, Nagad or Rocket
+- Admin panel with transactions by creator profile, search, approve, hold and reject
+- Payout queue with sending proof transaction ID
 - Immutable ledger entries and audit log
-
-## Money rule
-
-- Supporter pays 1,000 BDT
-- Gateway cost example 25 BDT, recovered from creator
-- TipDao platform fee 5 percent = 50 BDT
-- Creator balance = 925 BDT
-- Balance holds for 72 hours after admin approval
-- Minimum payout 500 BDT, mobile banking only at start, no bank payout
+- English interface with Bangla labels where helpful
+- Mobile-first cream, espresso and terracotta design with dark mode support
 
 ## How it works
 
 - Creator signs up and gets a public page
-- Supporter sends money to the TipDao receiving account shown on the page
-- Supporter submits payment proof and gets a private order status link
-- Admin checks the receiving wallet and approves or rejects
+- Supporter sends money to the Tipdao receiving account shown on the page
+- Supporter submits method, sender number, transaction ID and message
+- Payment stays pending until admin checks the receiving wallet
+- Admin approves or rejects from the admin panel
 - Creator balance becomes available after 72 hours
-- Creator requests payout; admin sends money manually and saves the proof transaction ID
+- Creator requests payout from 500 BDT
+- Admin sends money manually to bKash, Nagad or Rocket and saves proof
+
+## Money rules
+
+- Supporter pays 1,000 BDT
+- Gateway cost example: 25 BDT, recovered from creator separately
+- Tipdao platform fee: 5 percent = 50 BDT
+- Creator balance: 925 BDT
+- Hold: 72 hours after admin approval
+- Minimum payout: 500 BDT available balance
+- Payout methods at start: bKash, Nagad and Rocket only
+- No bank payout at start
 
 ## Privacy and safety
 
 - No card data touches the server
-- No payment number is hardcoded; receiving numbers are set in admin settings
-- Passwords are hashed with scrypt; sessions are signed httpOnly cookies
-- Download and order links use private tokens
-- Legal and gateway approval are still required before real-money production launch
+- No receiving payment number is hardcoded in code
+- Receiving numbers are set only in admin settings
+- Passwords are hashed with scrypt and per-user salt
+- Sessions use signed httpOnly cookies
+- Order and download links use private tokens
+- Supporter message shows on the wall only after approval and supporter choice
+- Gateway approval and legal review are required before real-money production launch
 
 ## Tech stack
 
-- Next.js 16 and TypeScript
-- Postgres through `DATABASE_URL` (Neon ready), local file store for development only
-- Lucide icons, token-based CSS, mobile-first design, dark mode support
+- Next.js 16
+- TypeScript strict mode
+- Postgres through `DATABASE_URL`, Neon ready
+- Local file store for development and tests only
+- Lucide icons
+- Token-based CSS with cream, espresso and terracotta palette
+- Plus Jakarta Sans or Outfit for English, Hind Siliguri or Anek Bangla for Bangla
 
 ## Setup
 
 - Copy `.env.example` to `.env.local`
-- Set `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your hosting env, never in chat or git
+- Set `DATABASE_URL` from Neon or another Postgres provider
+- Set a long random `AUTH_SECRET`
+- Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first admin account
+- Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL
+- Add secrets only in hosting env settings, never in chat or git
 - Install and run:
 
 ```bash
@@ -82,8 +103,13 @@ npm install
 npm run dev
 ```
 
-- Log in as admin and add receiving bKash, Nagad or Rocket numbers in Admin settings
-- Local test seed with fake test numbers only: `node scripts/seed-test.mjs`
+- Log in as admin
+- Add receiving bKash, Nagad or Rocket numbers in Admin settings
+- Local test seed with fake test numbers only:
+
+```bash
+node scripts/seed-test.mjs
+```
 
 ## Tests
 
@@ -96,12 +122,20 @@ npm run build
 
 ## Project structure
 
-- `app/` pages and routes
+- `app/` pages, routes, terms, privacy, order and download flow
 - `lib/` money rules, database, auth, balance and server actions
 - `components/` header and payment fields
+- `public/` supplied Tipdao logo, favicons, app icons and OG banners
 - `tests/` money rule unit tests
 - `scripts/` local test seed
-- `screenshots/` phone and desktop screenshots
+- `screenshots/` fresh phone and desktop screenshots
+
+## Data and credits
+
+- Logo kit supplied by the project owner
+- Brand colors: terracotta `#C55F36`, espresso `#1F1A16`, cream `#F5F2EB`
+- Research basis: public Buy Me a Coffee and SupportKori feature and fee review
+- No fake creator, supporter, testimonial or earning data is used in production code
 
 ## Author
 

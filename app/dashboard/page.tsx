@@ -71,7 +71,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </form>
     </div>
     <section className="section"><h2>Payments and fee breakdown</h2><div className="tableWrap card">
-      {payments.length === 0 ? <p>No payment yet. Share your page link.</p> : <table><thead><tr><th>Supporter</th><th>Type</th><th>Gross</th><th>Gateway</th><th>TipDao 5%</th><th>Your net</th><th>Status</th></tr></thead>
+      {payments.length === 0 ? <p>No payment yet. Share your page link.</p> : <table><thead><tr><th>Supporter</th><th>Type</th><th>Gross</th><th>Gateway</th><th>Tipdao 5%</th><th>Your net</th><th>Status</th></tr></thead>
       <tbody>{payments.map((p) => <tr key={p.id}><td>{p.supporterName}<br /><span className="small muted">{p.message}</span></td><td>{p.kind}</td><td>{formatBDT(p.amount)}</td><td>{formatBDT(p.gatewayCost)}</td><td>{formatBDT(p.platformFee)}</td><td>{formatBDT(p.creatorNet)}</td><td><span className="badge">{p.status}</span></td></tr>)}</tbody></table>}
     </div>
     <p className="muted">Followers: {followers.length}{followers.length ? " · " + followers.map((f) => f.email).join(", ") : ""}</p>

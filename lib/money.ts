@@ -3,7 +3,7 @@ export const MIN_PAYOUT_BDT = 500;
 export const HOLD_HOURS = 72;
 export function splitPayment(amount: number, gatewayCost: number) {
   const gross = Math.round(amount);
-  const gateway = Math.max(0, Math.round(gatewayCost));
+  const gateway = Math.min(Math.max(0, Math.round(gatewayCost)), Math.max(0, gross - Math.round((gross * PLATFORM_FEE_PERCENT) / 100)));
   const platformFee = Math.round((gross * PLATFORM_FEE_PERCENT) / 100);
   const creatorNet = gross - gateway - platformFee;
   return { gross, gatewayCost: gateway, platformFee, creatorNet };

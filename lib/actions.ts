@@ -7,7 +7,7 @@ import { splitPayment, estimateGatewayCost, canRequestPayout } from "./money";
 import { creatorBalance } from "./balance";
 import type { Method, PaymentKind } from "./types";
 const s = (fd: FormData, k: string) => String(fd.get(k) || "").trim();
-const n = (fd: FormData, k: string) => Number(fd.get(k) || 0);
+const n = (fd: FormData, k: string) => { const v = Number(fd.get(k) || 0); return Number.isFinite(v) ? v : 0; };
 const method = (v: string): Method => (v === "nagad" || v === "rocket" ? v : "bkash");
 function audit(db: Parameters<Parameters<typeof mutateDb>[0]>[0], actor: string, action: string, detail: string) {
   db.audit.unshift({ id: id(), actor, action, detail, createdAt: nowIso() });
@@ -18,7 +18,7 @@ export async function signup(fd: FormData) {
   const displayName = s(fd, "displayName");
   if (!email.includes("@") || password.length < 8 || username.length < 3 || !displayName) redirect("/signup?error=Check+all+fields.+Password+needs+8+characters.");
   const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order"];
-  if (reserved.includes(username)) redirect("/signup?error=That+username+is+reserved.");
+  if (reserved.includes(username) || (process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.toLowerCase())) redirect("/signup?error=That+username+is+reserved.");
   const userId = id();
   const ok = await mutateDb((db) => {
     if (db.users.some((u) => u.email === email) || db.creators.some((c) => c.username === username)) return false;
@@ -97,7 +97,7 @@ export async function submitPayment(fd: FormData) {
     const c = db.creators.find((x) => x.username === username);
     if (!c || c.blocked) { error = "Creator not available."; return; }
     let amount = Math.round(n(fd, "amount")); let productId: string | null = null;
-    if (kind === "product") { const p = db.products.find((x) => x.id === s(fd, "productId") && x.active); if (!p) { error = "Product not available."; return; } amount = p.price; productId = p.id; }
+    if (kind === "product") { const p = db.products.find((x) => x.id === s(fd, "productId") && x.active && x.creatorUsername === username); if (!p) { error = "Product not available."; return; } amount = p.price; productId = p.id; }
     if (kind === "membership") amount = c.membershipPrice;
     if (amount < 10) { error = "Minimum amount is 10 BDT."; return; }
     const txnId = s(fd, "txnId");
@@ -131,7 +131,7 @@ export async function adminReviewPayment(fd: FormData) {
   const admin = await requireAdmin(); const paymentId = s(fd, "paymentId"); const decision = s(fd, "decision");
   await mutateDb((db) => {
     const p = db.payments.find((x) => x.id === paymentId); if (!p) return;
-    if (decision === "approve" && p.status !== "approved") {
+    if (decision === "approve" && (p.status === "pending" || p.status === "held")) {
       const gateway = fd.get("gatewayCost") ? Math.max(0, Math.round(n(fd, "gatewayCost"))) : p.gatewayCost;
       const split = splitPayment(p.amount, gateway);
       p.gatewayCost = split.gatewayCost; p.platformFee = split.platformFee; p.creatorNet = split.creatorNet;
@@ -142,8 +142,8 @@ export async function adminReviewPayment(fd: FormData) {
         db.memberships.unshift({ id: id(), creatorUsername: p.creatorUsername, email: p.supporterEmail, accessCodeHash: sha256(code), startsAt: nowIso(), expiresAt: new Date(Date.now() + 30 * 86400 * 1000).toISOString(), paymentId: p.id });
         p.memberCode = code;
       }
-    } else if (decision === "reject") { p.status = "rejected"; p.reviewedBy = admin.email; }
-    else if (decision === "hold") { p.status = "held"; p.reviewedBy = admin.email; }
+    } else if (decision === "reject" && (p.status === "pending" || p.status === "held")) { p.status = "rejected"; p.reviewedBy = admin.email; }
+    else if (decision === "hold" && p.status === "pending") { p.status = "held"; p.reviewedBy = admin.email; }
     audit(db, admin.email, "payment." + decision, p.creatorUsername + " " + p.txnId);
   });
   redirect("/admin?saved=1");
@@ -152,9 +152,9 @@ export async function adminReviewPayout(fd: FormData) {
   const admin = await requireAdmin(); const payoutId = s(fd, "payoutId"); const decision = s(fd, "decision");
   await mutateDb((db) => {
     const p = db.payouts.find((x) => x.id === payoutId); if (!p) return;
-    if (decision === "paid") { p.status = "paid"; p.proofTxnId = s(fd, "proofTxnId"); p.paidAt = nowIso(); db.ledger.unshift({ id: id(), type: "payout.paid", creatorUsername: p.creatorUsername, amount: -p.amount, note: p.method + " " + p.proofTxnId, refId: p.id, createdAt: nowIso() }); }
-    else if (decision === "approve") p.status = "approved";
-    else if (decision === "reject") p.status = "rejected";
+    if (decision === "paid" && (p.status === "requested" || p.status === "approved")) { p.status = "paid"; p.proofTxnId = s(fd, "proofTxnId"); p.paidAt = nowIso(); db.ledger.unshift({ id: id(), type: "payout.paid", creatorUsername: p.creatorUsername, amount: -p.amount, note: p.method + " " + p.proofTxnId, refId: p.id, createdAt: nowIso() }); }
+    else if (decision === "approve" && p.status === "requested") p.status = "approved";
+    else if (decision === "reject" && (p.status === "requested" || p.status === "approved")) p.status = "rejected";
     audit(db, admin.email, "payout." + decision, p.creatorUsername + " " + p.amount);
   });
   redirect("/admin?saved=1");

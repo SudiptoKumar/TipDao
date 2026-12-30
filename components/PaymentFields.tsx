@@ -3,7 +3,7 @@ export default function PaymentFields({ settings }: { settings: Settings }) {
   const configured = settings.receiving.bkash || settings.receiving.nagad || settings.receiving.rocket;
   return <>
     <div className="notice" role="note">
-      {configured ? <>Send money first to the TipDao receiving account, then submit proof. Your payment stays <strong>pending verification</strong> until admin checks the wallet. <span lang="bn">টাকা পাঠিয়ে প্রমাণ জমা দিন।</span>
+      {configured ? <>Send money first to the Tipdao receiving account, then submit proof. Your payment stays <strong>pending verification</strong> until admin checks the wallet. <span lang="bn">টাকা পাঠিয়ে প্রমাণ জমা দিন।</span>
       <ul className="plainList">
         {settings.receiving.bkash && <li>bKash: <strong>{settings.receiving.bkash}</strong></li>}
         {settings.receiving.nagad && <li>Nagad: <strong>{settings.receiving.nagad}</strong></li>}

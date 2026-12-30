@@ -20,7 +20,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       {p.status === "pending" && <p>Admin will check the receiving wallet. This page will show approval after verification. Keep this link safe.</p>}
       {p.status === "approved" && p.kind === "product" && product && <p><Link className="button" href={"/download/" + p.id + "?token=" + q.token}>Download {product.title}</Link></p>}
       {p.status === "approved" && p.kind === "membership" && <div className="notice">Your 30-day membership is active. Member access code: <strong>{p.memberCode}</strong>. Use your email and this code on the creator page to unlock posts.</div>}
-      {p.status === "rejected" && <p>Payment was rejected. Check the transaction ID and contact the creator or TipDao admin.</p>}
+      {p.status === "rejected" && <p>Payment was rejected. Check the transaction ID and contact the creator or Tipdao admin.</p>}
       <p><Link href={"/" + p.creatorUsername}>Back to creator page</Link></p>
     </div></section>;
 }

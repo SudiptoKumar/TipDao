@@ -20,11 +20,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const payoutQueue = db.payouts.filter((p) => p.status === "requested" || p.status === "approved");
   return <section className="page container">
     <h1>Admin panel</h1>
-    <p className="lead">All money is received into the TipDao admin account first. Verify wallet proof, then approve. Creator balance holds for 72 hours.</p>
+    <p className="lead">All money is received into the Tipdao admin account first. Verify wallet proof, then approve. Creator balance holds for 72 hours.</p>
     {q.saved && <div className="success" role="status">Saved.</div>}
     <div className="stats">
       <div className="stat"><span>Approved received</span><strong>{formatBDT(totalReceived)}</strong></div>
-      <div className="stat"><span>TipDao earning 5%</span><strong>{formatBDT(platformEarning)}</strong></div>
+      <div className="stat"><span>Tipdao earning 5%</span><strong>{formatBDT(platformEarning)}</strong></div>
       <div className="stat"><span>Pending verification</span><strong>{pending}</strong></div>
       <div className="stat"><span>Payout queue</span><strong>{payoutQueue.length}</strong></div>
     </div>
@@ -48,7 +48,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <tbody>{payments.map((p) => <tr key={p.id}><td><strong>@{p.creatorUsername}</strong><br />{p.kind}</td>
         <td>{p.supporterName}<br /><span className="small muted">{p.supporterEmail}<br />{p.message}</span></td>
         <td>{p.method}<br />{p.senderNumber}<br />Txn {p.txnId}<br /><span className="small muted">{new Date(p.createdAt).toLocaleString()}</span></td>
-        <td>Gross {formatBDT(p.amount)}<br />Gateway {formatBDT(p.gatewayCost)}<br />TipDao {formatBDT(p.platformFee)}<br /><strong>Creator {formatBDT(p.creatorNet)}</strong></td>
+        <td>Gross {formatBDT(p.amount)}<br />Gateway {formatBDT(p.gatewayCost)}<br />Tipdao {formatBDT(p.platformFee)}<br /><strong>Creator {formatBDT(p.creatorNet)}</strong></td>
         <td><span className="badge">{p.status}</span></td>
         <td>{p.status !== "approved" && <form className="stack" action={adminReviewPayment}><input type="hidden" name="paymentId" value={p.id} />
           <label>Gateway cost BDT<input name="gatewayCost" type="number" min="0" defaultValue={p.gatewayCost} /></label>
