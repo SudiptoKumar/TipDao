@@ -13,33 +13,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <Header />
     <main id="main">{children}</main>
     <footer className="footer"><div className="container">
-      <div className="footerGrid">
-        <div>
+      <div className="footerTop">
+        <div className="footerBrand">
           <Link className="wordmark" href="/" aria-label="Tipdao home"><Image src="/logo-icon-dark.png" alt="" width={32} height={42} />Tipdao</Link>
-          <p>Creator support for Bangladesh. Featured messages, digital shop and memberships with bKash, Nagad and Rocket. <span lang="bn">ক্রিয়েটরদের পাশে থাকুন।</span></p>
-          <div className="payBadges" style={{justifyContent:"flex-start",marginTop:16}}>
-            <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
-            <span className="payBadge"><span className="payDot nagadDot" aria-hidden="true" /> Nagad</span>
-            <span className="payBadge"><span className="payDot rocketDot" aria-hidden="true" /> Rocket</span>
-          </div>
+          <p>Featured-message support, digital shop and 30-day memberships for Bangladeshi creators. <span lang="bn">ক্রিয়েটরদের পাশে থাকুন।</span></p>
+          <div className="footerPay" aria-label="Supported payment methods"><span>bKash</span><span>Nagad</span><span>Rocket</span></div>
         </div>
+        <div className="footerCta">
+          <strong>Your page. Your taka.</strong>
+          <span>tipdao.vercel.app/yourname</span>
+          <Link className="footerClaim" href="/signup">Claim your page</Link>
+        </div>
+      </div>
+      <div className="footerLedger" aria-label="Money rules">
+        <div><strong>5%</strong><span>platform fee</span></div>
+        <div><strong>72h</strong><span>balance hold</span></div>
+        <div><strong>৳500</strong><span>minimum payout</span></div>
+        <div><strong>Mobile</strong><span>bKash, Nagad, Rocket payout</span></div>
+      </div>
+      <div className="footerGrid">
         <nav aria-label="Product"><h3>Product</h3><ul>
           <li><Link href="/signup">Create your page</Link></li>
           <li><Link href="/explore">Explore creators</Link></li>
+          <li><Link href="/demo">Demo page</Link></li>
           <li><Link href="/login">Log in</Link></li>
-        </ul></nav>
-        <nav aria-label="Money rules"><h3>Money rules</h3><ul>
-          <li>Platform fee 5%</li>
-          <li>72-hour balance hold</li>
-          <li>Minimum payout ৳500</li>
-          <li>Mobile banking payout</li>
         </ul></nav>
         <nav aria-label="Legal"><h3>Legal</h3><ul>
           <li><Link href="/terms">Terms</Link></li>
           <li><Link href="/privacy">Privacy</Link></li>
+          <li><Link href="/rules">Payout rules</Link></li>
+          <li><Link href="/refund">Refund rules</Link></li>
+          <li><Link href="/security">Security and encryption</Link></li>
+          <li><Link href="/rules#payment-verification">Payment verification</Link></li>
         </ul></nav>
+        <div className="footerTrust"><h3>Admin verified</h3><p>Payments stay pending until admin verifies proof. No fake success, no hidden cut.</p></div>
       </div>
-      <div className="footerBottom"><span>Tipdao candidate. Payments stay pending until admin verification.</span><span>Made for Bangladeshi creators.</span></div>
+      <div className="footerBottom"><span>Tipdao</span><span>Made for Bangladeshi creators</span></div>
     </div></footer>
   </body></html>;
 }
