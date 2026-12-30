@@ -19,7 +19,7 @@ export default async function Home() {
       <div className="container">
         <div className="proofRow"><span className="eyebrowPill">For Bangladeshi creators</span></div>
         <h1>Get supported in <span className="accentText">taka</span>, not dollars.</h1>
-        <p className="sub">Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products and 30-day memberships. <span lang="bn">আপনার প্রিয় স্রষ্টাকে সহজে সাপোর্ট করুন।</span></p>
+        <p className="sub">Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products and 30-day memberships. <span lang="bn">আপনার প্রিয় ক্রিয়েটরকে সহজে সাপোর্ট করুন।</span></p>
         <ClaimForm />
         <div className="payBadges" aria-label="Supported payment methods">
           <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
