@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, BadgeCheck, Clock3, Download } from "lucide-react";
+import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, Clock3, Download } from "lucide-react";
 import { readDb } from "@/lib/db";
 import CreatorCard from "@/components/CreatorCard";
 export const dynamic = "force-dynamic";
 function ClaimForm() {
   return <form className="claimForm" action="/signup" method="get">
     <label className="claimField"><span className="small">tipdao.vercel.app/</span>
-      <input name="username" placeholder="yourname" pattern="[a-z0-9_]{3,30}" aria-label="Choose your username" autoComplete="username" />
+      <input name="username" placeholder="name" pattern="[a-z0-9_]{3,30}" aria-label="Choose your username" autoComplete="username" />
     </label>
     <button className="button" type="submit">Claim</button>
   </form>;
@@ -25,7 +25,7 @@ export default async function Home() {
           <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
           <span className="payBadge"><span className="payDot nagadDot" aria-hidden="true" /> Nagad</span>
           <span className="payBadge"><span className="payDot rocketDot" aria-hidden="true" /> Rocket</span>
-          <span className="payBadge"><ShieldCheck size={16} aria-hidden="true" /> Admin verified</span>
+          <span className="payBadge"><ShieldCheck size={16} aria-hidden="true" /> Admin verifies payments</span>
         </div>
         <div className="statRow" aria-label="Tipdao money rules"><div><strong>5%</strong><span>platform fee</span></div><div><strong>72h</strong><span>payout hold</span></div><div><strong>৳500</strong><span>minimum payout</span></div></div>
         <div className="mockWrap">
@@ -34,7 +34,7 @@ export default async function Home() {
             <div className="mockBody">
               <div className="mockHead">
                 <div className="mockAvatar" aria-hidden="true">D</div>
-                <div><h2>Demo Creator <span className="verified" aria-label="Verified demo"><BadgeCheck size={16} aria-hidden="true" /></span></h2>
+                <div><h2>Demo Creator</h2>
                 <p>@demo · Teaching · Study notes and videos</p></div>
                 <span className="badge demo demoTag">Demo preview</span>
               </div>

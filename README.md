@@ -48,7 +48,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Payout queue with sending proof transaction ID
 - Ledger entries and audit log
 - English interface with Bangla labels where helpful
-- Mobile-first cream, espresso and terracotta design with dark mode support
+- Mobile-first deep teal-green and warm cream trusted design, terracotta cup accent, dark mode support
 
 ## How it works
 
