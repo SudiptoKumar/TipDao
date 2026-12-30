@@ -100,13 +100,15 @@ export async function submitPayment(fd: FormData) {
     if (kind === "product") { const p = db.products.find((x) => x.id === s(fd, "productId") && x.active && x.creatorUsername === username); if (!p) { error = "Product not available."; return; } amount = p.price; productId = p.id; }
     if (kind === "membership") amount = c.membershipPrice;
     if (amount < 10) { error = "Minimum amount is 10 BDT."; return; }
+    const methodValue = method(s(fd, "method"));
+    if (!db.settings.receiving[methodValue]) { error = "Receiving account for this method is not configured yet. Do not send money."; return; }
     const txnId = s(fd, "txnId");
     if (!txnId || !s(fd, "senderNumber")) { error = "Sender number and transaction ID are required."; return; }
     if (db.payments.some((p) => p.txnId.toLowerCase() === txnId.toLowerCase() && p.status !== "rejected")) { error = "This transaction ID was already submitted."; return; }
     const gateway = estimateGatewayCost(amount, db.settings.gatewayCostPercent);
     const split = splitPayment(amount, gateway);
     paymentId = id();
-    db.payments.unshift({ id: paymentId, creatorUsername: username, kind, productId, amount, gatewayCost: split.gatewayCost, platformFee: split.platformFee, creatorNet: split.creatorNet, method: method(s(fd, "method")), senderNumber: s(fd, "senderNumber"), txnId, supporterName: s(fd, "supporterName") || "Supporter", supporterEmail: s(fd, "supporterEmail").toLowerCase(), message: s(fd, "message"), showOnWall: fd.get("showOnWall") === "on", status: "pending", accessTokenHash: sha256(token), createdAt: nowIso(), approvedAt: null, reviewedBy: null });
+    db.payments.unshift({ id: paymentId, creatorUsername: username, kind, productId, amount, gatewayCost: split.gatewayCost, platformFee: split.platformFee, creatorNet: split.creatorNet, method: methodValue, senderNumber: s(fd, "senderNumber"), txnId, supporterName: s(fd, "supporterName") || "Supporter", supporterEmail: s(fd, "supporterEmail").toLowerCase(), message: s(fd, "message"), showOnWall: fd.get("showOnWall") === "on", status: "pending", accessTokenHash: sha256(token), createdAt: nowIso(), approvedAt: null, reviewedBy: null });
     audit(db, "guest", "payment.submit", username + " " + kind + " " + amount + " " + txnId);
   });
   if (error) redirect("/" + username + "?error=" + encodeURIComponent(error));
@@ -114,7 +116,8 @@ export async function submitPayment(fd: FormData) {
 }
 export async function followCreator(fd: FormData) {
   const username = s(fd, "creatorUsername"); const email = s(fd, "email").toLowerCase();
-  await mutateDb((db) => { if (email.includes("@") && !db.follows.some((f) => f.creatorUsername === username && f.email === email)) db.follows.unshift({ id: id(), creatorUsername: username, email, createdAt: nowIso() }); });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect("/" + username + "?error=" + encodeURIComponent("Enter a valid email to follow."));
+  await mutateDb((db) => { if (!db.follows.some((f) => f.creatorUsername === username && f.email === email)) db.follows.unshift({ id: id(), creatorUsername: username, email, createdAt: nowIso() }); });
   redirect("/" + username + "?followed=1");
 }
 async function requireAdmin() { const user = await currentUser(); if (!user || user.role !== "admin") redirect("/login"); return user; }
@@ -152,7 +155,7 @@ export async function adminReviewPayout(fd: FormData) {
   const admin = await requireAdmin(); const payoutId = s(fd, "payoutId"); const decision = s(fd, "decision");
   await mutateDb((db) => {
     const p = db.payouts.find((x) => x.id === payoutId); if (!p) return;
-    if (decision === "paid" && (p.status === "requested" || p.status === "approved")) { p.status = "paid"; p.proofTxnId = s(fd, "proofTxnId"); p.paidAt = nowIso(); db.ledger.unshift({ id: id(), type: "payout.paid", creatorUsername: p.creatorUsername, amount: -p.amount, note: p.method + " " + p.proofTxnId, refId: p.id, createdAt: nowIso() }); }
+    if (decision === "paid" && (p.status === "requested" || p.status === "approved") && s(fd, "proofTxnId")) { p.status = "paid"; p.proofTxnId = s(fd, "proofTxnId"); p.paidAt = nowIso(); db.ledger.unshift({ id: id(), type: "payout.paid", creatorUsername: p.creatorUsername, amount: -p.amount, note: p.method + " " + p.proofTxnId, refId: p.id, createdAt: nowIso() }); }
     else if (decision === "approve" && p.status === "requested") p.status = "approved";
     else if (decision === "reject" && (p.status === "requested" || p.status === "approved")) p.status = "rejected";
     audit(db, admin.email, "payout." + decision, p.creatorUsername + " " + p.amount);

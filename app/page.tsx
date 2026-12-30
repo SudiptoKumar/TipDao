@@ -1,29 +1,121 @@
 import Link from "next/link";
-import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck } from "lucide-react";
-export default function Home() {
+import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, BadgeCheck, Clock3, Download } from "lucide-react";
+import { readDb } from "@/lib/db";
+import CreatorCard from "@/components/CreatorCard";
+export const dynamic = "force-dynamic";
+function ClaimForm() {
+  return <form className="claimForm" action="/signup" method="get">
+    <label className="claimField"><span className="small">tipdao.vercel.app/</span>
+      <input name="username" placeholder="yourname" pattern="[a-z0-9_]{3,30}" aria-label="Choose your username" autoComplete="username" />
+    </label>
+    <button className="button" type="submit">Claim your page</button>
+  </form>;
+}
+export default async function Home() {
+  const db = await readDb();
+  const creators = db.creators.filter((c) => !c.blocked).slice(0, 3);
   return <>
-    <section className="hero container">
-      <h1>Support creators with bKash, Nagad and Rocket.</h1>
-      <p>Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products, locked posts and 30-day memberships. <span lang="bn">আপনার প্রিয় স্রষ্টাকে সহজে সাপোর্ট করুন।</span></p>
-      <div className="actions"><Link className="button" href="/signup"><Heart size={20} aria-hidden="true" /> Create your page</Link><Link className="button secondary" href="/explore">Explore creators</Link></div>
+    <section className="hero">
+      <div className="container">
+        <div className="proofRow"><span>One page for support, shop and membership</span></div>
+        <h1>Your fans can finally <span className="accentText">support you</span> in taka.</h1>
+        <p className="sub">Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products and 30-day memberships. <span lang="bn">আপনার প্রিয় স্রষ্টাকে সহজে সাপোর্ট করুন।</span></p>
+        <ClaimForm />
+        <div className="payBadges" aria-label="Supported payment methods">
+          <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
+          <span className="payBadge"><span className="payDot nagadDot" aria-hidden="true" /> Nagad</span>
+          <span className="payBadge"><span className="payDot rocketDot" aria-hidden="true" /> Rocket</span>
+          <span className="payBadge"><ShieldCheck size={16} aria-hidden="true" /> Admin verified</span>
+        </div>
+        <div className="mockWrap">
+          <div className="mockCard">
+            <div className="mockCover" aria-hidden="true" />
+            <div className="mockBody">
+              <div className="mockHead">
+                <div className="mockAvatar" aria-hidden="true">D</div>
+                <div><h2>Demo Creator <span className="verified" aria-label="Verified demo"><BadgeCheck size={16} aria-hidden="true" /></span></h2>
+                <p>@demo · Teaching · Study notes and videos</p></div>
+                <span className="badge demo demoTag">Demo preview</span>
+              </div>
+              <div className="mockGrid">
+                <div className="supportMini">
+                  <strong><Heart size={16} aria-hidden="true" /> Send support</strong>
+                  <div className="amountTiles" aria-hidden="true"><span className="amountTile">৳50</span><span className="amountTile selected">৳100</span><span className="amountTile">৳200</span></div>
+                  <p className="messageBubble">Your notes helped me pass. Keep going, vaiya.</p>
+                  <Link className="button full" href="/demo">Open demo page</Link>
+                </div>
+                <div className="statusStrip">
+                  <div className="statusRow"><span className="statusIcon"><MessageSquareHeart size={20} aria-hidden="true" /></span><span>Recent supporter<br /><span className="small muted">Approved message on wall</span></span><strong>৳100</strong></div>
+                  <div className="statusRow"><span className="statusIcon"><Clock3 size={20} aria-hidden="true" /></span><span>Balance hold<br /><span className="small muted">Available after 72 hours</span></span><strong>72 hours</strong></div>
+                  <div className="statusRow"><span className="statusIcon"><Wallet size={20} aria-hidden="true" /></span><span>Payout request<br /><span className="small muted">bKash, Nagad or Rocket</span></span><strong>From ৳500</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section className="section container"><h2>Everything in one page</h2><div className="grid">
-      {[
-        [MessageSquareHeart, "Featured message", "Supporters send money with a message. Approved messages appear on your supporter wall."],
-        [ShoppingBag, "Digital shop", "Sell notes, presets, ebooks and files. Delivery opens after payment verification."],
-        [Lock, "Membership and locked posts", "Offer a simple 30-day membership pass and members-only posts."],
-        [Wallet, "Mobile banking payout", "Request payout to bKash, Nagad or Rocket after the 72-hour hold. Minimum payout is ৳500."],
-        [ShieldCheck, "Clear fee breakdown", "Every payment shows gross amount, gateway cost, Tipdao 5% fee and creator net. No hidden cut."],
-        [Heart, "Followers", "Supporters can follow your page with email and come back for new posts and products."],
-      ].map(([Icon, title, text]) => { const I = Icon as typeof Heart; return <article className="card" key={title as string}><div className="iconBadge"><I size={24} aria-hidden="true" /></div><h3>{title as string}</h3><p>{text as string}</p></article>; })}
-    </div></section>
-    <section className="section container"><h2 style={{textAlign:"center"}}>Honest money rule</h2>
-      <div className="card feeBox">
-        <div className="feeRow"><span>Supporter pays</span><strong>৳1,000</strong></div>
-        <div className="feeRow"><span>Gateway cost recovered from creator (example)</span><span>- ৳25</span></div>
-        <div className="feeRow"><span>Tipdao platform fee 5%</span><span>- ৳50</span></div>
-        <div className="feeRow"><span>Creator balance</span><span>৳925</span></div>
-        <p className="muted">Balance stays pending for 72 hours. Then creator can request payout from ৳500 to bKash, Nagad or Rocket.</p>
+
+    <section className="section container">
+      <div className="sectionHead"><p className="eyebrow">Everything in one page</p><h2>Support, sell and share from one link</h2><p>Real product surfaces, not empty promises. Every payment is verified before it reaches your balance.</p></div>
+      <div className="bento">
+        <article className="bentoCard wide">
+          <div className="iconBadge"><MessageSquareHeart size={24} aria-hidden="true" /></div>
+          <h3>Featured message support</h3><p>Supporters choose an amount, write a message and submit mobile banking proof. Approved messages appear on your supporter wall.</p>
+          <div className="miniSurface"><div className="amountTiles" aria-hidden="true"><span className="amountTile">৳50</span><span className="amountTile selected">৳100</span><span className="amountTile">৳200</span></div><p className="messageBubble">Great class today. This is for your next video.</p></div>
+        </article>
+        <article className="bentoCard">
+          <div className="iconBadge"><ShoppingBag size={24} aria-hidden="true" /></div>
+          <h3>Digital shop</h3><p>Sell notes, presets, ebooks and files. Delivery opens only after payment approval.</p>
+          <div className="miniSurface productRow"><span className="productThumb"><Download size={24} aria-hidden="true" /></span><span><strong>Exam Notes Pack</strong><br /><span className="small muted">PDF notes and practice questions</span></span><strong style={{marginLeft:"auto"}}>৳200</strong></div>
+        </article>
+        <article className="bentoCard">
+          <div className="iconBadge"><Lock size={24} aria-hidden="true" /></div>
+          <h3>Membership and locked posts</h3><p>Offer a simple 30-day membership pass. Members unlock posts with their access code.</p>
+          <div className="miniSurface"><strong>Members masterclass</strong><div className="lockedLines" aria-hidden="true"><span /><span /><span /></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section className="section container">
+      <div className="sectionHead"><p className="eyebrow">Honest money rule</p><h2>See every taka before you request payout</h2><p>No hidden cut. Gateway cost is recovered from the creator, Tipdao keeps a clear 5%.</p></div>
+      <div className="moneyGrid">
+        <div className="receipt" aria-label="Example fee breakdown">
+          <div className="feeRow"><span>Supporter pays</span><strong>৳1,000</strong></div>
+          <div className="feeRow"><span>Gateway cost, recovered from creator</span><span>- ৳25</span></div>
+          <div className="feeRow"><span>Tipdao platform fee 5%</span><span>- ৳50</span></div>
+          <div className="feeRow"><span>Creator balance</span><span>৳925</span></div>
+          <p className="muted small">Example only. Actual gateway cost is shown on every transaction in your dashboard.</p>
+        </div>
+        <div className="steps" style={{gridTemplateColumns:"1fr"}}>
+          <div className="stepCard"><span className="stepNum">1</span><div><h3>Supporter sends money</h3><p>Money goes to the Tipdao receiving account. Supporter submits transaction proof.</p></div></div>
+          <div className="stepCard"><span className="stepNum">2</span><div><h3>Admin verifies, 72-hour hold</h3><p>Approved balance stays in hold for 72 hours, then becomes available.</p></div></div>
+          <div className="stepCard"><span className="stepNum">3</span><div><h3>Request payout from ৳500</h3><p>Admin sends money to your bKash, Nagad or Rocket and saves the proof.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    {creators.length > 0 && <section className="section container">
+      <div className="sectionHead"><p className="eyebrow">Explore</p><h2>Creator pages on Tipdao</h2><p>{creators.some((c) => c.username === "demo") ? "Demo preview pages are labelled in the product. " : ""}Open a page and send support with a featured message.</p></div>
+      <div className="creatorGrid">{creators.map((c, i) => <CreatorCard key={c.username} creator={c} index={i} followers={db.follows.filter((f) => f.creatorUsername === c.username).length} products={db.products.filter((p) => p.creatorUsername === c.username && p.active).length} />)}</div>
+      <p style={{textAlign:"center",marginTop:24}}><Link className="button secondary" href="/explore">Explore all creators</Link></p>
+    </section>}
+
+    <section className="section container">
+      <div className="sectionHead"><p className="eyebrow">Questions</p><h2>Clear answers, no fine print games</h2></div>
+      <div className="faq">
+        <details><summary>How does a supporter pay?</summary><p>They send money with bKash, Nagad or Rocket to the receiving account shown on the creator page, then submit sender number and transaction ID. Payment stays pending until admin verifies it.</p></details>
+        <details><summary>When can a creator request payout?</summary><p>After the 72-hour hold, when available balance reaches ৳500. Payout goes to the creator saved bKash, Nagad or Rocket number.</p></details>
+        <details><summary>What does Tipdao charge?</summary><p>Tipdao keeps 5%. Gateway cost is recovered from the creator separately and shown on every transaction. Example: ৳1,000 support, ৳25 gateway, ৳50 Tipdao, ৳925 creator.</p></details>
+        <details><summary>Can I sell digital products?</summary><p>Yes. Add a product in your dashboard. Buyer delivery opens after admin approves the payment.</p></details>
+      </div>
+    </section>
+
+    <section className="section container">
+      <div className="finalCta">
+        <h2>Claim your Tipdao page</h2>
+        <p>Pick your username, share one link, and let your supporters pay in taka.</p>
+        <ClaimForm />
       </div>
     </section>
   </>;

@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="public/logo.png" width="220" alt="Tipdao logo" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.png" />
+  <img src="public/logo.png" width="150" alt="Tipdao logo" />
+</picture>
 
 # Tipdao
 
@@ -24,7 +27,9 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 <p align="center">
   <img src="screenshots/home-phone.png" width="240" alt="Tipdao home on phone" />
   <img src="screenshots/creator-phone.png" width="240" alt="Tipdao creator page on phone" />
+  <img src="screenshots/explore-phone.png" width="240" alt="Tipdao explore creators on phone" />
   <img src="screenshots/home-desktop.png" width="520" alt="Tipdao home on desktop" />
+  <img src="screenshots/dashboard-desktop.png" width="520" alt="Tipdao creator dashboard on desktop" />
 </p>
 
 ## Features
@@ -33,7 +38,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Guest featured-message support, no supporter account needed
 - Manual mobile banking proof flow with pending verification state
 - Supporter wall with approved messages only
-- Digital shop with delivery after payment approval and expiring download link
+- Digital shop with delivery after payment approval and private token download link
 - Locked members-only posts
 - 30-day membership pass with manual renewal and member access code
 - Creator dashboard with pending, hold, available and paid balances
@@ -41,7 +46,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Payout request to bKash, Nagad or Rocket
 - Admin panel with transactions by creator profile, search, approve, hold and reject
 - Payout queue with sending proof transaction ID
-- Immutable ledger entries and audit log
+- Ledger entries and audit log
 - English interface with Bangla labels where helpful
 - Mobile-first cream, espresso and terracotta design with dark mode support
 
@@ -86,7 +91,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Local file store for development and tests only
 - Lucide icons
 - Token-based CSS with cream, espresso and terracotta palette
-- Plus Jakarta Sans or Outfit for English, Hind Siliguri or Anek Bangla for Bangla
+- Plus Jakarta Sans for English, Hind Siliguri or Anek Bangla for Bangla
 
 ## Setup
 
