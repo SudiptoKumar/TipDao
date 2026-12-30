@@ -250,3 +250,76 @@ section[id],div[id],form[id]{scroll-margin-top:96px}
 .followPill input:focus{outline:none}
 .followPill:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){.followPill{border-radius:24px;flex-direction:column}.followPill .button{width:100%}}
+
+/* Tipdao premium v3: clean white product, warm editorial paper, dark espresso sections.
+   21st.dev MCP patterns adapted in own code, no component code copied:
+   Hero Section 38089, Bento Product Features 9206, Profile Card 43824,
+   Pricing Interaction 69, Segmented Tabs 26923, Stats Card 7841,
+   Receipt Pricing 26309, Accordion 23530, Footer column 4510,
+   Team Profile Grid 28588, Split Sign In Form 39096. Licence not shown in MCP results. */
+.header{background:color-mix(in srgb,var(--surface) 92%,transparent)}
+.hero{text-align:left;padding:var(--space-7) 0 var(--space-6)}
+.hero::before{display:none}
+.proofRow{justify-content:flex-start}
+.eyebrowPill{display:inline-flex;align-items:center;gap:var(--space-2);padding:6px 14px;border-radius:999px;background:var(--accent-pale);color:var(--brand-strong);font-size:var(--text-14);font-weight:750}
+.hero h1{margin:0 0 var(--space-4);max-width:16ch;font-size:clamp(38px,7vw,60px)}
+.hero h1 .accentText{box-shadow:none;color:var(--brand)}
+.hero .sub{margin:0 0 var(--space-5)}
+.claimForm{margin:0;max-width:560px;box-shadow:none}
+.payBadges{justify-content:flex-start}
+.payBadge{box-shadow:none}
+.payDot{display:none}
+.mockWrap{margin-top:var(--space-6);max-width:none}
+.mockCover{height:72px;background:var(--paper);background-image:radial-gradient(var(--paper-border) 1.5px,transparent 1.5px);background-size:18px 18px}
+.mockCover::after{display:none}
+.mockAvatar{width:72px;height:72px;font-size:var(--text-30)}
+.mockHead{margin-top:-36px}
+.statRow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-top:var(--space-5);max-width:640px}
+.statRow div{border-top:2px solid var(--ink);padding-top:var(--space-2)}
+.statRow strong{font-size:var(--text-24);display:block;line-height:1.2}
+.statRow span{color:var(--muted);font-size:var(--text-14)}
+.sectionHead{text-align:left;margin:0 0 var(--space-6)}
+.sectionPaper{background:var(--paper);border-block:1px solid var(--paper-border)}
+.serif{font-family:var(--font-serif);font-weight:600;letter-spacing:-.01em}
+.storyQuote{font-family:var(--font-serif);font-size:clamp(var(--text-24),4vw,var(--text-36));line-height:1.3;max-width:26ch;margin:0}
+.sectionEspresso{background:var(--espresso);color:var(--cream)}
+.sectionEspresso .sectionHead p{color:var(--on-dark-muted)}
+.sectionEspresso .eyebrow{color:#eda07e}
+.receipt{font-variant-numeric:tabular-nums}
+.feeRow{border-bottom-style:dotted}
+.creatorCover,.creatorCoverBig{background:var(--paper);background-image:radial-gradient(var(--paper-border) 1.5px,transparent 1.5px);background-size:18px 18px}
+.creatorCover{height:64px}
+.creatorCover::after,.creatorCoverBig::after{display:none}
+.creatorCoverBig{height:96px;border:1px solid var(--paper-border)}
+.creatorIdentity{text-align:left;padding:0}
+.creatorIdentity .creatorAvatar{width:88px;height:88px;font-size:var(--text-36);margin:-44px 0 0}
+.creatorIdentity .bio{margin:var(--space-2) 0 var(--space-4)}
+.identityActions{justify-content:flex-start}
+.followPill{margin:var(--space-4) 0 0}
+.tabs{background:var(--surface-2)}
+.productThumb{background:var(--accent-pale);color:var(--brand-strong)}
+.footer{background:var(--espresso);color:var(--on-dark-muted);border-top:0}
+.footer h3{color:var(--cream)}
+.footer a{color:var(--on-dark-muted)}
+.footerBottom{border-top-color:#45362b}
+.stat{box-shadow:none}
+.bentoCard,.creatorCard,.shopCard{box-shadow:none}
+@media(max-width:560px){
+.hero{padding-top:var(--space-6)}
+.claimForm{flex-direction:row;border-radius:999px;padding:6px}
+.claimField{padding-left:var(--space-3)}
+.claimField .small{font-size:12px}
+.claimForm .button{width:auto}
+.statRow{gap:var(--space-3)}
+.creatorCoverBig{height:80px}
+}
+@media(prefers-color-scheme:dark){
+.mockCover,.creatorCover,.creatorCoverBig{background:var(--surface-2)}
+.sectionPaper{background:var(--surface)}
+.footer{background:#100d0b}
+}
+
+@media(max-width:560px){.followPill{flex-direction:row;border-radius:999px}.followPill .button{width:auto}}
+.sectionEspresso .receipt,.sectionEspresso .stepCard{color:var(--ink)}
+.stat.heroStat span{color:var(--on-dark-muted)}
+@media(max-width:560px){.claimField .small{display:none}.statRow span{font-size:12px;white-space:nowrap}}
