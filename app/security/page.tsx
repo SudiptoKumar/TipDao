@@ -3,6 +3,6 @@ export default function Security(){return <section className="page container nar
 <h2>Sessions</h2><p>Login session cookie is httpOnly, SameSite Lax, Secure in production, and signed with HMAC-SHA256 so it cannot be edited by the browser. Signing secret comes from server environment, or is derived from the database connection secret when no separate secret is set. Secret values are never shown in the app.</p>
 <h2>Encryption in transit and database</h2><p>Live site runs over HTTPS on Vercel. Account, creator, transaction and payout records are stored in Neon Postgres. Database connection string stays in server environment variables, never in browser code or public repository.</p>
 <h2>Payments</h2><p>Tipdao does not store card numbers. Current candidate flow is manual mobile banking proof: sender number, transaction ID, amount and message for admin verification. No licensed gateway approval is claimed on this page.</p>
-<h2>Demo preview</h2><p>Demo page is preview only. It shows no real receiving number, takes no real payment, and its support, shop, membership and follow actions are disabled.</p>
+<h2>Demo</h2><p>The demo account is labelled Demo. It shows no real receiving number, takes no real payment, and its support, shop, membership and follow actions are disabled.</p>
 <h2>Limits</h2><p>No system is unbreakable. Use a strong unique password. Report suspicious payment proof to admin before payout. Security page is disclosure, not a certification claim.</p>
 </div></section>}

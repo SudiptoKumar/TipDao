@@ -23,7 +23,7 @@ export default function SupportCard({ username, displayName, settings, preview =
         <label>Custom amount in BDT<input name="customAmount" type="number" min="10" step="1" inputMode="numeric" placeholder="Other amount" value={custom} onChange={(e) => setCustom(e.target.value)} /></label>
       </div>
       <label>Featured message<textarea name="message" placeholder="Write a kind message for the creator." /></label>
-      {preview ? <p className="emptyState"><span className="badge demo">Demo page</span> Preview only. Support submission is disabled. Do not send money.</p> : <PaymentFields settings={settings} />}
+      {preview ? <p className="emptyState"><span className="badge demo">Demo</span> Support submission is disabled. Do not send money.</p> : <PaymentFields settings={settings} />}
       <label className="check"><input type="checkbox" name="showOnWall" defaultChecked /> Show my name and message on supporter wall after approval</label>
       <button className="button big full" type="submit" disabled={preview || effective < 10}><Heart size={20} aria-hidden="true" /> {preview ? "Preview only" : "Support " + (effective >= 10 ? "৳" + effective.toLocaleString("en-IN") : "")}</button>
     </form>

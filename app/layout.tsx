@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <nav aria-label="Product"><h3>Product</h3><ul>
           <li><Link href="/signup">Create your page</Link></li>
           <li><Link href="/explore">Explore creators</Link></li>
-          <li><Link href="/demo">Demo page</Link></li>
+          <li><Link href="/demo">Demo</Link></li>
           <li><Link href="/login">Log in</Link></li>
         </ul></nav>
         <nav aria-label="Legal"><h3>Legal</h3><ul>

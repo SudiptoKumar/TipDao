@@ -633,3 +633,10 @@ input:focus,select:focus,textarea:focus{outline-color:#a3e635}
 .legalCard h2:first-child{margin-top:0}
 .legalCard p{margin:0;color:var(--muted)}
 .legalCard a{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:#a3e635;text-decoration-thickness:3px}
+
+/* Demo creator vector avatar */
+.demoAvatar{display:block;overflow:hidden;padding:0;object-fit:cover}
+.badge.demo{text-transform:none;letter-spacing:0}
+.mockHead>div{min-width:0}
+.mockHead p{overflow-wrap:anywhere}
+@media(max-width:560px){.mockHead{gap:12px}.mockAvatar{width:60px;height:60px}.mockHead h2{font-size:22px}}
