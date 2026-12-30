@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { readDb, mutateDb } from "./db";
 import { adminEmail } from "./admin";
+import { sessionSecret } from "./secret";
 export function hashPassword(password: string, salt = crypto.randomBytes(16).toString("hex")) {
   return { salt, hash: crypto.scryptSync(password, salt, 64).toString("hex") };
 }
@@ -11,7 +12,7 @@ export function verifyPassword(password: string, salt: string, hash: string) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 export const sha256 = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
-function secret() { if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET; if (process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET is required in production"); return "tipdao-dev-only-secret"; }
+const secret = () => sessionSecret();
 export function signSession(userId: string) {
   const payload = Buffer.from(JSON.stringify({ userId, exp: Date.now() + 30 * 86400 * 1000 })).toString("base64url");
   const sig = crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
@@ -39,7 +40,8 @@ export async function currentUser() {
   const [payload, sig] = raw.split(".");
   if (!payload || !sig) return null;
   const want = crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
-  if (sig !== want) return null;
+  const gotBuf = Buffer.from(sig); const wantBuf = Buffer.from(want);
+  if (gotBuf.length !== wantBuf.length || !crypto.timingSafeEqual(gotBuf, wantBuf)) return null;
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString());
     if (data.exp < Date.now()) return null;
