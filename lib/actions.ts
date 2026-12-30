@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { redirect } from "next/navigation";
 import { mutateDb, id, nowIso } from "./db";
 import { hashPassword, verifyPassword, setSession, clearSession, currentUser, sha256, ensureAdmin } from "./auth";
+import { isAdminEmail, canSetupFirstAdmin } from "./admin";
 import { splitPayment, estimateGatewayCost, canRequestPayout } from "./money";
 import { creatorBalance } from "./balance";
 import type { Method, PaymentKind } from "./types";
@@ -17,27 +18,47 @@ export async function signup(fd: FormData) {
   const username = s(fd, "username").toLowerCase().replace(/[^a-z0-9_]/g, "");
   const displayName = s(fd, "displayName");
   if (!email.includes("@") || password.length < 8 || username.length < 3 || !displayName) redirect("/signup?error=Check+all+fields.+Password+needs+8+characters.");
-  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order"];
-  if (reserved.includes(username) || (process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.toLowerCase())) redirect("/signup?error=That+username+is+reserved.");
+  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order","setup-admin"];
+  if (reserved.includes(username)) redirect("/signup?error=That+username+is+reserved.");
   const userId = id();
   const ok = await mutateDb((db) => {
     if (db.users.some((u) => u.email === email) || db.creators.some((c) => c.username === username)) return false;
     const { salt, hash } = hashPassword(password);
-    db.users.push({ id: userId, email, passHash: hash, salt, role: "creator", createdAt: nowIso() });
+    db.users.push({ id: userId, email, passHash: hash, salt, role: isAdminEmail(email) ? "admin" : "creator", createdAt: nowIso() });
     db.creators.push({ userId, username, displayName, bio: s(fd, "bio"), category: s(fd, "category") || "Creator", payoutMethod: "bkash", payoutNumber: "", membershipTitle: "Supporter membership", membershipPrice: 300, blocked: false, createdAt: nowIso() });
-    audit(db, email, "creator.signup", username);
+    audit(db, email, isAdminEmail(email) ? "admin.signup" : "creator.signup", username);
     return true;
   });
   if (!ok) redirect("/signup?error=Email+or+username+already+used.");
-  await setSession(userId); redirect("/dashboard");
+  await setSession(userId); redirect(isAdminEmail(email) ? "/admin" : "/dashboard");
 }
 export async function login(fd: FormData) {
   await ensureAdmin();
   const email = s(fd, "email").toLowerCase(); const password = s(fd, "password");
   const user = await mutateDb((db) => db.users.find((u) => u.email === email) || null);
   if (!user || !verifyPassword(password, user.salt, user.passHash)) redirect("/login?error=Wrong+email+or+password.");
+  let role = user.role;
+  if (isAdminEmail(email) && role !== "admin") {
+    await mutateDb((db) => { const found = db.users.find((u) => u.id === user.id); if (found) { found.role = "admin"; audit(db, email, "admin.promoted", "ADMIN_EMAIL login"); } });
+    role = "admin";
+  }
   await setSession(user.id);
-  redirect(user.role === "admin" ? "/admin" : "/dashboard");
+  redirect(role === "admin" ? "/admin" : "/dashboard");
+}
+export async function setupAdmin(fd: FormData) {
+  const email = s(fd, "email").toLowerCase(); const password = s(fd, "password");
+  if (!email.includes("@") || password.length < 8) redirect("/setup-admin?error=Check+email.+Password+needs+8+characters.");
+  const userId = id();
+  const ok = await mutateDb((db) => {
+    if (!canSetupFirstAdmin(db.users)) return false;
+    if (db.users.some((u) => u.email === email)) return false;
+    const { salt, hash } = hashPassword(password);
+    db.users.push({ id: userId, email, passHash: hash, salt, role: "admin", createdAt: nowIso() });
+    audit(db, email, "admin.firstSetup", "first admin created, setup locked");
+    return true;
+  });
+  if (!ok) redirect("/login?error=Admin+setup+is+locked.+Log+in+as+admin.");
+  await setSession(userId); redirect("/admin");
 }
 export async function logout() { await clearSession(); redirect("/"); }
 async function requireCreator() {

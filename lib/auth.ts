@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { readDb, mutateDb, id, nowIso } from "./db";
+import { readDb, mutateDb } from "./db";
+import { adminEmail } from "./admin";
 export function hashPassword(password: string, salt = crypto.randomBytes(16).toString("hex")) {
   return { salt, hash: crypto.scryptSync(password, salt, 64).toString("hex") };
 }
@@ -21,15 +22,14 @@ export async function setSession(userId: string) {
 }
 export async function clearSession() { (await cookies()).delete("tipdao_session"); }
 export async function ensureAdmin() {
-  const email = process.env.ADMIN_EMAIL; const password = process.env.ADMIN_PASSWORD;
-  if (!email || !password) return;
+  const email = adminEmail();
+  if (!email) return;
   const existing = await readDb();
-  if (existing.users.some((u) => u.email === email.toLowerCase())) return;
+  const user = existing.users.find((u) => u.email === email);
+  if (!user || user.role === "admin") return;
   await mutateDb((db) => {
-    if (!db.users.some((u) => u.email === email.toLowerCase())) {
-      const { salt, hash } = hashPassword(password);
-      db.users.push({ id: id(), email: email.toLowerCase(), passHash: hash, salt, role: "admin", createdAt: nowIso() });
-    }
+    const found = db.users.find((u) => u.email === email);
+    if (found) found.role = "admin";
   });
 }
 export async function currentUser() {

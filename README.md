@@ -98,7 +98,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Copy `.env.example` to `.env.local`
 - Set `DATABASE_URL` from Neon or another Postgres provider
 - Set a long random `AUTH_SECRET`
-- Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first admin account
+- Set `ADMIN_EMAIL` to the owner email. Sign up or log in with that email and Tipdao stores role `admin` in the database. No admin password env is needed. If `ADMIN_EMAIL` is empty, `/setup-admin` creates the first admin once, then locks permanently
 - Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL
 - Add secrets only in hosting env settings, never in chat or git
 - Install and run:
@@ -108,7 +108,7 @@ npm install
 npm run dev
 ```
 
-- Log in as admin
+- Sign up with the `ADMIN_EMAIL` address, or log in if the account already exists. You land in the admin panel
 - Add receiving bKash, Nagad or Rocket numbers in Admin settings
 - Local test seed with fake test numbers only:
 
