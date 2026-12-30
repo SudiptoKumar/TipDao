@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="footerGrid">
         <div>
           <Link className="wordmark" href="/" aria-label="Tipdao home"><Image src="/logo-icon-dark.png" alt="" width={32} height={42} />Tipdao</Link>
-          <p>Creator support for Bangladesh. Featured messages, digital shop and memberships with bKash, Nagad and Rocket. <span lang="bn">স্রষ্টাদের পাশে থাকুন।</span></p>
+          <p>Creator support for Bangladesh. Featured messages, digital shop and memberships with bKash, Nagad and Rocket. <span lang="bn">ক্রিয়েটরদের পাশে থাকুন।</span></p>
           <div className="payBadges" style={{justifyContent:"flex-start",marginTop:16}}>
             <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
             <span className="payBadge"><span className="payDot nagadDot" aria-hidden="true" /> Nagad</span>
