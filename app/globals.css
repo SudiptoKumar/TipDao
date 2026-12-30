@@ -62,7 +62,7 @@ h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
 .supportMini{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--surface)}
 .amountTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin:var(--space-3) 0}
 .amountTile{min-height:56px;border:1px solid var(--border);border-radius:16px;background:var(--surface);display:grid;place-items:center;font-weight:800;font-size:var(--text-18);cursor:pointer;color:var(--ink);font-family:var(--font)}
-.amountTile.selected{background:var(--accent-pale);border-color:var(--accent);color:var(--brand-strong)}
+.amountTile.selected{background:var(--success-soft);border-color:var(--brand);color:var(--brand-strong)}
 .messageBubble{background:var(--accent-pale);border:1px solid var(--accent-soft);border-radius:16px;padding:var(--space-3) var(--space-4);color:var(--ink);font-size:var(--text-14)}
 .statusStrip{display:grid;gap:var(--space-2)}
 .statusRow{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:16px;background:var(--surface)}
@@ -250,3 +250,183 @@ section[id],div[id],form[id]{scroll-margin-top:96px}
 .followPill input:focus{outline:none}
 .followPill:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){.followPill{border-radius:24px;flex-direction:column}.followPill .button{width:100%}}
+
+/* Tipdao premium v3: clean white product, warm editorial paper, dark espresso sections.
+   21st.dev MCP patterns adapted in own code, no component code copied:
+   Hero Section 38089, Bento Product Features 9206, Profile Card 43824,
+   Pricing Interaction 69, Segmented Tabs 26923, Stats Card 7841,
+   Receipt Pricing 26309, Accordion 23530, Footer column 4510,
+   Team Profile Grid 28588, Split Sign In Form 39096. Licence not shown in MCP results. */
+.header{background:color-mix(in srgb,var(--surface) 92%,transparent)}
+.hero{text-align:left;padding:var(--space-7) 0 var(--space-6)}
+.hero::before{display:none}
+.proofRow{justify-content:flex-start}
+.eyebrowPill{display:inline-flex;align-items:center;gap:var(--space-2);padding:6px 14px;border-radius:999px;background:var(--accent-pale);color:var(--brand-strong);font-size:var(--text-14);font-weight:750}
+.hero h1{margin:0 0 var(--space-4);max-width:16ch;font-size:clamp(38px,7vw,60px)}
+.hero h1 .accentText{box-shadow:none;color:var(--brand)}
+.hero .sub{margin:0 0 var(--space-5)}
+.claimForm{margin:0;max-width:560px;box-shadow:none}
+.payBadges{justify-content:flex-start}
+.payBadge{box-shadow:none}
+.payDot{display:none}
+.mockWrap{margin-top:var(--space-6);max-width:none}
+.mockCover{height:72px;background:var(--paper);background-image:radial-gradient(var(--paper-border) 1.5px,transparent 1.5px);background-size:18px 18px}
+.mockCover::after{display:none}
+.mockAvatar{width:72px;height:72px;font-size:var(--text-30)}
+.mockHead{margin-top:-36px}
+.statRow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-top:var(--space-5);max-width:640px}
+.statRow div{border-top:2px solid var(--ink);padding-top:var(--space-2)}
+.statRow strong{font-size:var(--text-24);display:block;line-height:1.2}
+.statRow span{color:var(--muted);font-size:var(--text-14)}
+.sectionHead{text-align:left;margin:0 0 var(--space-6)}
+.sectionPaper{background:var(--paper);border-block:1px solid var(--paper-border)}
+.serif{font-family:var(--font-serif);font-weight:600;letter-spacing:-.01em}
+.storyQuote{font-family:var(--font-serif);font-size:clamp(var(--text-24),4vw,var(--text-36));line-height:1.3;max-width:26ch;margin:0}
+.sectionEspresso{background:var(--espresso);color:var(--cream)}
+.sectionEspresso .sectionHead p{color:var(--on-dark-muted)}
+.sectionEspresso .eyebrow{color:#eda07e}
+.receipt{font-variant-numeric:tabular-nums}
+.feeRow{border-bottom-style:dotted}
+.creatorCover,.creatorCoverBig{background:var(--paper);background-image:radial-gradient(var(--paper-border) 1.5px,transparent 1.5px);background-size:18px 18px}
+.creatorCover{height:64px}
+.creatorCover::after,.creatorCoverBig::after{display:none}
+.creatorCoverBig{height:96px;border:1px solid var(--paper-border)}
+.creatorIdentity{text-align:left;padding:0}
+.creatorIdentity .creatorAvatar{width:88px;height:88px;font-size:var(--text-36);margin:-44px 0 0}
+.creatorIdentity .bio{margin:var(--space-2) 0 var(--space-4)}
+.identityActions{justify-content:flex-start}
+.followPill{margin:var(--space-4) 0 0}
+.tabs{background:var(--surface-2)}
+.productThumb{background:var(--accent-pale);color:var(--brand-strong)}
+.footer{background:var(--espresso);color:var(--on-dark-muted);border-top:0}
+.footer h3{color:var(--cream)}
+.footer a{color:var(--on-dark-muted)}
+.footerBottom{border-top-color:#45362b}
+.stat{box-shadow:none}
+.bentoCard,.creatorCard,.shopCard{box-shadow:none}
+@media(max-width:560px){
+.hero{padding-top:var(--space-6)}
+.claimForm{flex-direction:row;border-radius:999px;padding:6px}
+.claimField{padding-left:var(--space-3)}
+.claimField .small{font-size:12px}
+.claimForm .button{width:auto}
+.statRow{gap:var(--space-3)}
+.creatorCoverBig{height:80px}
+}
+@media(prefers-color-scheme:dark){
+.mockCover,.creatorCover,.creatorCoverBig{background:var(--surface-2)}
+.sectionPaper{background:var(--surface)}
+.footer{background:#100d0b}
+}
+
+@media(max-width:560px){.followPill{flex-direction:row;border-radius:999px}.followPill .button{width:auto}}
+.sectionEspresso .receipt,.sectionEspresso .stepCard{color:var(--ink)}
+.stat.heroStat span{color:var(--on-dark-muted)}
+@media(max-width:560px){.claimField .small{display:none}.statRow span{font-size:12px;white-space:nowrap}}
+
+/* Tipdao v4: NEW original trusted identity. Deep teal-green #0B5B4D for trust
+   and money actions, warm cream #FBF7EF background, Karn terracotta cup
+   #C55F36 as small accent only. Not Claude, SupportKori or Buy Me a Coffee.
+   21st.dev MCP patterns adapted in own code, no component code copied:
+   Minimalist Hero 4582, Editorial Hero 19075, Finance Dashboard Workspace 51066,
+   Wallet Card 29187, Receipt Pricing 26309, plus v3 hero/bento/profile/tabs/
+   stats/accordion/footer/sign-in patterns. Licence not shown in MCP results. */
+body{background:var(--bg)}
+.header{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom-color:var(--border)}
+.hero{padding:var(--space-8) 0 var(--space-7)}
+.hero h1,.sectionHead h2,.finalCta h2,.creatorIdentity h1,.authBrand h2{font-family:var(--font);font-weight:820;letter-spacing:-.035em}
+.storyQuote{font-family:var(--font);font-weight:700;letter-spacing:-.02em}
+.hero h1{font-size:clamp(42px,7.4vw,68px);line-height:1.06;max-width:15ch}
+.hero h1 .accentText{color:var(--accent);box-shadow:inset 0 -0.18em 0 var(--accent-soft)}
+.sectionHead h2{font-size:clamp(32px,5vw,48px);line-height:1.12}
+.eyebrow,.eyebrowPill{letter-spacing:.02em}
+.eyebrowPill{background:var(--success-soft);border:1px solid var(--border);color:var(--brand-strong)}
+.button{border-radius:999px;box-shadow:0 1px 2px rgb(38 34 30 / 12%)}
+.button.secondary{box-shadow:none;background:var(--surface)}
+.claimForm{background:var(--surface);border-color:var(--border);border-radius:20px;padding:8px;box-shadow:var(--shadow-sm);max-width:600px}
+.claimField{flex:1 1 auto;min-width:0}
+.claimField .small{font-size:14px;white-space:nowrap}
+.claimField input{flex:1 1 auto;width:100%;min-width:64px}
+.claimForm .button{flex:none;padding:0 22px}
+.payBadge{background:transparent}
+.statRow{border-block:1px solid var(--border);padding:var(--space-4) 0;max-width:680px}
+.statRow div{border-top:0;padding-top:0}
+.statRow strong{font-size:28px;font-weight:820;color:var(--brand-strong)}
+.statRow span{display:block;letter-spacing:normal;line-height:1.45;margin-top:2px}
+.mockCard,.supportCard,.authForm{border-radius:28px;box-shadow:var(--shadow)}
+.mockCover,.creatorCover,.creatorCoverBig{background:var(--surface-2);background-image:none}
+.mockAvatar,.creatorAvatar{background:var(--brand);color:#ffffff;border-color:var(--surface)}
+.bentoCard,.creatorCard,.shopCard,.postCard,.card,.stat,.stepCard,.faq details,.wallCard{border-radius:20px;background:var(--surface)}
+.miniSurface,.messageBubble{background:var(--bg)}
+.amountTile{border-radius:14px;background:var(--surface)}
+.amountTile.selected{background:var(--success-soft);border-color:var(--brand);color:var(--brand-strong)}
+.sectionPaper{background:var(--surface-2);border-block:1px solid var(--border)}
+.sectionEspresso{background:var(--espresso)}
+.sectionEspresso .receipt{background:var(--cream);color:var(--espresso)}
+.sectionEspresso .stepCard{background:#143f35;border-color:#2c5247;color:var(--cream)}
+.sectionEspresso .stepCard p{color:var(--on-dark-muted)}
+.sectionEspresso .stepNum{background:var(--accent);color:#ffffff}
+.finalCta{background:var(--espresso);color:var(--cream);border:1px solid var(--espresso);border-radius:32px}
+.finalCta p{color:var(--on-dark-muted)}
+.tabs{background:var(--surface-2);border-color:var(--border)}
+.tabs a.active{background:var(--surface)}
+input,select,textarea{background:var(--surface);border-color:var(--border);border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.stat.heroStat{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.stat strong{font-weight:820}
+.appNav{background:var(--surface-2)}
+.appNav a.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.authBrand{background:var(--espresso);border-radius:28px}
+.footer{background:var(--espresso)}
+/* Compact trusted creator plate: small avatar, inline support and follow */
+.creatorCoverBig{height:72px;border-radius:24px}
+.creatorIdentity{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4);padding:0 var(--space-2)}
+.creatorIdentity .creatorAvatar{width:64px;height:64px;font-size:26px;margin:-32px 0 0;border-width:4px;flex:none}
+.creatorMain{flex:1 1 260px;min-width:0;padding-top:var(--space-3)}
+.creatorIdentity h1{font-size:clamp(30px,5vw,40px);margin:0;line-height:1.12}
+.creatorIdentity .bio{margin:var(--space-2) 0 0}
+.identityActions{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;padding-top:var(--space-3)}
+.followPill{margin:0;flex:1 1 300px;max-width:420px;padding:5px;background:var(--surface)}
+.followPill input{min-height:44px;padding:0 var(--space-3)}
+.followPill .button{min-height:44px;padding:0 18px}
+@media(max-width:560px){
+.hero{padding-top:var(--space-6)}
+.claimForm{border-radius:18px}
+.claimField{padding-left:var(--space-2)}
+.claimField .small{display:inline;font-size:12px}
+.claimField input{font-size:15px}
+.claimForm .button{padding:0 16px}
+.statRow{gap:var(--space-3)}
+.statRow span{font-size:13px;white-space:normal}
+.creatorCoverBig{height:64px;border-radius:20px}
+.creatorIdentity{gap:var(--space-3)}
+.creatorMain{flex-basis:calc(100% - 80px)}
+.identityActions,.followPill{flex-basis:100%;max-width:none}
+.followPill{flex-direction:row;border-radius:999px}
+.followPill .button{width:auto}
+}
+@media(prefers-color-scheme:dark){
+.sectionEspresso{background:#081a16}
+.sectionEspresso .receipt{background:var(--surface);color:var(--ink)}
+.finalCta{background:#143f35;border-color:#2c5247}
+.footer{background:#081a16}
+.mockCover,.creatorCover,.creatorCoverBig{background:var(--surface-2)}
+}
+@media(max-width:560px){.creatorIdentity h1{font-size:30px}.creatorMain{padding-top:var(--space-2)}}
+.feeRow>*:last-child{white-space:nowrap;text-align:right}
+::placeholder{color:var(--muted);opacity:1}
+.mockAvatar,.creatorAvatar{color:var(--on-brand)}
+.verified{background:#0b6b4f}
+.sectionEspresso .stepNum{background:#b0512b}
+.creatorIdentity h1 .badge{margin-left:8px;vertical-align:middle}
+.creatorMain{flex:1 1 340px}
+.identityActions{flex:1 1 380px;justify-content:flex-end}
+@media(max-width:560px){
+.tabs a{font-size:12px;padding:0 6px}
+.identityActions{flex-wrap:nowrap;justify-content:flex-start}
+.identityActions>.button{padding:0 16px;flex:none}
+.followPill{min-width:0}
+.followPill input{min-width:0;padding:0 8px}
+.followPill .button{padding:0 12px}
+}
+@media(max-width:560px){.identityActions{flex-wrap:wrap}.followPill{flex:1 1 100%}}

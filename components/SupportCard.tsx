@@ -28,7 +28,7 @@ export default function SupportCard({ username, displayName, settings }: { usern
       <button className="button big full" type="submit" disabled={effective < 10}><Heart size={20} aria-hidden="true" /> Support {effective >= 10 ? "৳" + effective.toLocaleString("en-IN") : ""}</button>
     </form>
     <div className="trustRow">
-      <span><ShieldCheck size={16} aria-hidden="true" /> Admin verified</span>
+      <span><ShieldCheck size={16} aria-hidden="true" /> Admin verifies payments</span>
       <span><Clock3 size={16} aria-hidden="true" /> 72-hour hold</span>
       <span><Wallet size={16} aria-hidden="true" /> bKash, Nagad, Rocket</span>
     </div>

@@ -25,18 +25,20 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
       <div className="creatorCoverBig" aria-hidden="true" />
       <section className="creatorIdentity">
         <div className="creatorAvatar" aria-hidden="true">{creator.displayName.slice(0,1).toUpperCase()}</div>
-        <h1>{creator.displayName} {["demo","arifmusic","nusratwrites"].includes(creator.username) && <span className="badge demo">Demo page</span>}</h1>
-        <p className="handle">@{creator.username} · {creator.category || "Creator"} · {followers} followers</p>
-        <p className="bio">{creator.bio}</p>
+        <div className="creatorMain">
+          <h1>{creator.displayName} {["demo","arifmusic","nusratwrites"].includes(creator.username) && <span className="badge demo">Demo page</span>}</h1>
+          <p className="handle">@{creator.username} · {creator.category || "Creator"} · {followers} followers</p>
+          <p className="bio">{creator.bio}</p>
+        </div>
         <div className="identityActions">
           <Link className="button" href={"/" + creator.username + "?tab=support"}><Heart size={16} aria-hidden="true" /> Support</Link>
+          <form className="followPill" action={followCreator}>
+            <input type="hidden" name="creatorUsername" value={creator.username} />
+            <label className="small" htmlFor="followEmail" style={{position:"absolute",left:-9999}}>Email to follow {creator.displayName}</label>
+            <input id="followEmail" name="email" type="email" autoComplete="email" required placeholder="Email to follow" />
+            <button className="button secondary" type="submit"><UserPlus size={16} aria-hidden="true" /> Follow</button>
+          </form>
         </div>
-        <form className="followPill" action={followCreator}>
-          <input type="hidden" name="creatorUsername" value={creator.username} />
-          <label className="small" htmlFor="followEmail" style={{position:"absolute",left:-9999}}>Email to follow {creator.displayName}</label>
-          <input id="followEmail" name="email" type="email" autoComplete="email" required placeholder="Email to follow" />
-          <button className="button" type="submit"><UserPlus size={16} aria-hidden="true" /> Follow</button>
-        </form>
       </section>
     </div>
     {q.error && <div className="error" role="alert" style={{maxWidth:640,margin:"24px auto"}}>{q.error}</div>}

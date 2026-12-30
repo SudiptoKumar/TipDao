@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, BadgeCheck, Clock3, Download } from "lucide-react";
+import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, Clock3, Download } from "lucide-react";
 import { readDb } from "@/lib/db";
 import CreatorCard from "@/components/CreatorCard";
 export const dynamic = "force-dynamic";
 function ClaimForm() {
   return <form className="claimForm" action="/signup" method="get">
     <label className="claimField"><span className="small">tipdao.vercel.app/</span>
-      <input name="username" placeholder="yourname" pattern="[a-z0-9_]{3,30}" aria-label="Choose your username" autoComplete="username" />
+      <input name="username" placeholder="name" pattern="[a-z0-9_]{3,30}" aria-label="Choose your username" autoComplete="username" />
     </label>
-    <button className="button" type="submit">Claim your page</button>
+    <button className="button" type="submit">Claim</button>
   </form>;
 }
 export default async function Home() {
@@ -17,23 +17,24 @@ export default async function Home() {
   return <>
     <section className="hero">
       <div className="container">
-        <div className="proofRow"><span>One page for support, shop and membership</span></div>
-        <h1>Your fans can finally <span className="accentText">support you</span> in taka.</h1>
+        <div className="proofRow"><span className="eyebrowPill">For Bangladeshi creators</span></div>
+        <h1>Get supported in <span className="accentText">taka</span>, not dollars.</h1>
         <p className="sub">Tipdao gives Bangladeshi creators one simple page for featured-message support, digital products and 30-day memberships. <span lang="bn">আপনার প্রিয় স্রষ্টাকে সহজে সাপোর্ট করুন।</span></p>
         <ClaimForm />
         <div className="payBadges" aria-label="Supported payment methods">
           <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
           <span className="payBadge"><span className="payDot nagadDot" aria-hidden="true" /> Nagad</span>
           <span className="payBadge"><span className="payDot rocketDot" aria-hidden="true" /> Rocket</span>
-          <span className="payBadge"><ShieldCheck size={16} aria-hidden="true" /> Admin verified</span>
+          <span className="payBadge"><ShieldCheck size={16} aria-hidden="true" /> Admin verifies payments</span>
         </div>
+        <div className="statRow" aria-label="Tipdao money rules"><div><strong>5%</strong><span>platform fee</span></div><div><strong>72h</strong><span>payout hold</span></div><div><strong>৳500</strong><span>minimum payout</span></div></div>
         <div className="mockWrap">
           <div className="mockCard">
             <div className="mockCover" aria-hidden="true" />
             <div className="mockBody">
               <div className="mockHead">
                 <div className="mockAvatar" aria-hidden="true">D</div>
-                <div><h2>Demo Creator <span className="verified" aria-label="Verified demo"><BadgeCheck size={16} aria-hidden="true" /></span></h2>
+                <div><h2>Demo Creator</h2>
                 <p>@demo · Teaching · Study notes and videos</p></div>
                 <span className="badge demo demoTag">Demo preview</span>
               </div>
@@ -77,7 +78,7 @@ export default async function Home() {
       </div>
     </section>
 
-    <section className="section container">
+    <section className="section sectionEspresso"><div className="container">
       <div className="sectionHead"><p className="eyebrow">Honest money rule</p><h2>See every taka before you request payout</h2><p>No hidden cut. Gateway cost is recovered from the creator, Tipdao keeps a clear 5%.</p></div>
       <div className="moneyGrid">
         <div className="receipt" aria-label="Example fee breakdown">
@@ -92,8 +93,14 @@ export default async function Home() {
           <div className="stepCard"><span className="stepNum">2</span><div><h3>Admin verifies, 72-hour hold</h3><p>Approved balance stays in hold for 72 hours, then becomes available.</p></div></div>
           <div className="stepCard"><span className="stepNum">3</span><div><h3>Request payout from ৳500</h3><p>Admin sends money to your bKash, Nagad or Rocket and saves the proof.</p></div></div>
         </div>
-      </div>
+      </div></div>
     </section>
+
+    <section className="section sectionPaper"><div className="container">
+      <p className="eyebrow">A cup of cha for the work you love</p>
+      <p className="storyQuote">Tipdao is the adda table for Bangladeshi creators. Fans send support, a message, and a little encouragement.</p>
+      <p className="muted">Teachers, musicians, writers and makers keep one link. Supporters pay with mobile banking they already use.</p>
+    </div></section>
 
     {creators.length > 0 && <section className="section container">
       <div className="sectionHead"><p className="eyebrow">Explore</p><h2>Creator pages on Tipdao</h2><p>{creators.some((c) => c.username === "demo") ? "Demo preview pages are labelled in the product. " : ""}Open a page and send support with a featured message.</p></div>
