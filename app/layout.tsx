@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/hind-siliguri/bengali-400.css";
@@ -14,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <footer className="footer"><div className="container">
       <div className="footerGrid">
         <div>
-          <Link className="wordmark" href="/" aria-label="Tipdao home">Tipdao</Link>
+          <Link className="wordmark" href="/" aria-label="Tipdao home"><Image src="/logo-icon-dark.png" alt="" width={32} height={42} />Tipdao</Link>
           <p>Creator support for Bangladesh. Featured messages, digital shop and memberships with bKash, Nagad and Rocket. <span lang="bn">স্রষ্টাদের পাশে থাকুন।</span></p>
           <div className="payBadges" style={{justifyContent:"flex-start",marginTop:16}}>
             <span className="payBadge"><span className="payDot bkashDot" aria-hidden="true" /> bKash</span>
