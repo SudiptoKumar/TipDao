@@ -48,7 +48,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Payout queue with sending proof transaction ID
 - Ledger entries and audit log
 - English interface with Bangla labels where helpful
-- Mobile-first deep teal-green and warm cream trusted design, terracotta cup accent, dark mode support
+- Mobile-first Lime Sharp design: white, ink black and electric lime, sharp borders, dark mode support
 
 ## How it works
 
@@ -90,7 +90,7 @@ Deployment status: candidate. The Vercel project and database env setup are pend
 - Postgres through `DATABASE_URL`, Neon ready
 - Local file store for development and tests only
 - Lucide icons
-- Token-based CSS with cream, espresso and terracotta palette
+- Token-based CSS with white, ink black and lime palette
 - Plus Jakarta Sans for English, Hind Siliguri or Anek Bangla for Bangla
 
 ## Setup
@@ -129,7 +129,7 @@ npm run build
 - `app/` pages, routes, terms, privacy, order and download flow
 - `lib/` money rules, database, auth, balance and server actions
 - `components/` header and payment fields
-- `public/` supplied Tipdao logo, favicons, app icons and OG banners
+- `public/` Lime Sharp recolored Tipdao cup logo, favicons, app icons and OG banners. Original supplied kit backed up in `docs/original-logo-kit/`
 - `tests/` money rule unit tests
 - `scripts/` local test seed
 - `screenshots/` fresh phone and desktop screenshots
@@ -137,7 +137,7 @@ npm run build
 ## Data and credits
 
 - Logo kit supplied by the project owner
-- Brand colors: terracotta `#C55F36`, espresso `#1F1A16`, cream `#F5F2EB`
+- Brand colors: lime `#A3E635`, ink `#0A0A0A`, white `#FFFFFF`. Logo cup shape supplied by Karn, recolored black outline with lime spark
 - Research basis: public Buy Me a Coffee and SupportKori feature and fee review
 - No fake creator, supporter, testimonial or earning data is used in production code
 
