@@ -5,6 +5,7 @@ import { readDb } from "@/lib/db";
 import { submitPayment, followCreator } from "@/lib/actions";
 import PaymentFields from "@/components/PaymentFields";
 import SupportCard from "@/components/SupportCard";
+import DemoAvatar from "@/components/DemoAvatar";
 import { formatBDT } from "@/lib/money";
 import { sha256 } from "@/lib/auth";
 import { demoCreator, demoPosts, demoProducts, isDemoUsername } from "@/lib/demo";
@@ -26,15 +27,15 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
     <div className="creatorHero">
       <div className="creatorCoverBig" aria-hidden="true" />
       <section className="creatorIdentity">
-        <div className="creatorAvatar" aria-hidden="true">{creator.displayName.slice(0,1).toUpperCase()}</div>
+        {preview ? <DemoAvatar className="creatorAvatar demoAvatar" /> : <div className="creatorAvatar" aria-hidden="true">{creator.displayName.slice(0,1).toUpperCase()}</div>}
         <div className="creatorMain">
-          <h1>{creator.displayName} {["demo","arifmusic","nusratwrites"].includes(creator.username) && <span className="badge demo">Demo page</span>}</h1>
+          <h1>{creator.displayName} {(preview || ["arifmusic","nusratwrites"].includes(creator.username)) && <span className="badge demo">Demo</span>}</h1>
           <p className="handle">@{creator.username} · {creator.category || "Creator"} · {followers} followers</p>
           <p className="bio">{creator.bio}</p>
         </div>
         <div className="identityActions">
           <Link className="button" href={"/" + creator.username + "?tab=support"}><Heart size={16} aria-hidden="true" /> Support</Link>
-          {preview ? <p className="badge demo">Demo page preview only</p> : <form className="followPill" action={followCreator}>
+          {preview ? <button className="button secondary" type="button" disabled><UserPlus size={16} aria-hidden="true" /> Follow</button> : <form className="followPill" action={followCreator}>
             <input type="hidden" name="creatorUsername" value={creator.username} />
             <label className="small" htmlFor="followEmail" style={{position:"absolute",left:-9999}}>Email to follow {creator.displayName}</label>
             <input id="followEmail" name="email" type="email" autoComplete="email" required placeholder="Email to follow" />
@@ -65,7 +66,7 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
         <span className="productThumb"><Download size={24} aria-hidden="true" /></span>
         <h3>{p.title}</h3><p>{p.description}</p>
         <div className="priceRow"><span className="price">{formatBDT(p.price)}</span><span className="badge">Digital delivery</span></div>
-        {preview ? <p><span className="badge demo">Demo page</span> <span className="small">Preview only. Buying is disabled.</span></p> : <details><summary>Buy this product</summary>
+        {preview ? <p><span className="badge demo">Demo</span> <span className="small">Buying is disabled.</span></p> : <details><summary>Buy this product</summary>
           <form className="stack" action={submitPayment} style={{marginTop:12}}>
             <input type="hidden" name="creatorUsername" value={creator.username} /><input type="hidden" name="kind" value="product" /><input type="hidden" name="productId" value={p.id} />
             <PaymentFields settings={db.settings} />
@@ -90,7 +91,7 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
         <div className="iconBadge"><Crown size={24} aria-hidden="true" /></div>
         <h2 style={{marginTop:12}}>{creator.membershipTitle}</h2>
         <p className="muted">30-day membership pass for <strong>{formatBDT(creator.membershipPrice)}</strong>. Manual renewal. After approval, your order page shows a member access code.</p>
-        {preview ? <p className="emptyState"><span className="badge demo">Demo page</span> Preview only. Membership buying is disabled. Do not send money.</p> : <form className="stack" action={submitPayment}>
+        {preview ? <p className="emptyState"><span className="badge demo">Demo</span> Membership buying is disabled. Do not send money.</p> : <form className="stack" action={submitPayment}>
           <input type="hidden" name="creatorUsername" value={creator.username} /><input type="hidden" name="kind" value="membership" />
           <PaymentFields settings={db.settings} />
           <button className="button big full" type="submit">Buy membership for {formatBDT(creator.membershipPrice)}</button>

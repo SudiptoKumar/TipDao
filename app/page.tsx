@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Heart, MessageSquareHeart, ShoppingBag, Lock, Wallet, ShieldCheck, Clock3, Download } from "lucide-react";
 import { readDb } from "@/lib/db";
 import CreatorCard from "@/components/CreatorCard";
+import DemoAvatar from "@/components/DemoAvatar";
 export const dynamic = "force-dynamic";
 function ClaimForm() {
   return <form className="claimForm" action="/signup" method="get">
@@ -33,17 +34,17 @@ export default async function Home() {
             <div className="mockCover" aria-hidden="true" />
             <div className="mockBody">
               <div className="mockHead">
-                <div className="mockAvatar" aria-hidden="true">D</div>
-                <div><h2>Demo Creator</h2>
-                <p>@demo · Teaching · Study notes and videos</p></div>
-                <span className="badge demo demoTag">Demo preview</span>
+                <DemoAvatar className="mockAvatar demoAvatar" />
+                <div><h2>Arif Rahman</h2>
+                <p>@arifrahman · Teaching · Study notes and videos</p></div>
+                <span className="badge demo demoTag">Demo</span>
               </div>
               <div className="mockGrid">
                 <div className="supportMini">
                   <strong><Heart size={16} aria-hidden="true" /> Send support</strong>
                   <div className="amountTiles" aria-hidden="true"><span className="amountTile">৳50</span><span className="amountTile selected">৳100</span><span className="amountTile">৳200</span></div>
                   <p className="messageBubble">Your notes helped me pass. Keep going, vaiya.</p>
-                  <Link className="button full" href="/demo">Open demo page</Link>
+                  <Link className="button full" href="/demo">Open Arif&apos;s page</Link>
                 </div>
                 <div className="statusStrip">
                   <div className="statusRow"><span className="statusIcon"><MessageSquareHeart size={20} aria-hidden="true" /></span><span>Recent supporter<br /><span className="small muted">Approved message on wall</span></span><strong>৳100</strong></div>
@@ -103,7 +104,7 @@ export default async function Home() {
     </div></section>
 
     {creators.length > 0 && <section className="section container">
-      <div className="sectionHead"><p className="eyebrow">Explore</p><h2>Creator pages on Tipdao</h2><p>{creators.some((c) => c.username === "demo") ? "Demo preview pages are labelled in the product. " : ""}Open a page and send support with a featured message.</p></div>
+      <div className="sectionHead"><p className="eyebrow">Explore</p><h2>Creator pages on Tipdao</h2><p>{creators.some((c) => c.username === "arifrahman") ? "Demo pages are labelled in the product. " : ""}Open a page and send support with a featured message.</p></div>
       <div className="creatorGrid">{creators.map((c, i) => <CreatorCard key={c.username} creator={c} index={i} followers={db.follows.filter((f) => f.creatorUsername === c.username).length} products={db.products.filter((p) => p.creatorUsername === c.username && p.active).length} />)}</div>
       <p style={{textAlign:"center",marginTop:24}}><Link className="button secondary" href="/explore">Explore all creators</Link></p>
     </section>}
