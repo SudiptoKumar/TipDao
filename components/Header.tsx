@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { Heart, LayoutDashboard, ShieldCheck, Compass } from "lucide-react";
+import { currentUser } from "@/lib/auth";
+import { logout } from "@/lib/actions";
+export default async function Header() {
+  const user = await currentUser();
+  return <header className="header"><div className="container headerRow">
+    <Link className="wordmark" href="/" aria-label="TipDao home">TipDao<span className="dot" aria-hidden="true" /></Link>
+    <nav className="nav" aria-label="Main">
+      <Link href="/explore"><Compass size={16} aria-hidden="true" /> Explore</Link>
+      {user ? <>
+        <Link href={user.role === "admin" ? "/admin" : "/dashboard"}>{user.role === "admin" ? <ShieldCheck size={16} aria-hidden="true" /> : <LayoutDashboard size={16} aria-hidden="true" />} {user.role === "admin" ? "Admin" : "Dashboard"}</Link>
+        <form action={logout}><button className="linkButton" type="submit">Log out</button></form>
+      </> : <><Link href="/login">Log in</Link><Link className="button small" href="/signup"><Heart size={16} aria-hidden="true" /> Start page</Link></>}
+    </nav></div></header>;
+}
