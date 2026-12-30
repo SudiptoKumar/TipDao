@@ -19,7 +19,7 @@ export async function signup(fd: FormData) {
   const username = s(fd, "username").toLowerCase().replace(/[^a-z0-9_]/g, "");
   const displayName = s(fd, "displayName");
   if (!email.includes("@") || password.length < 8 || username.length < 3 || !displayName) redirect("/signup?error=Check+all+fields.+Password+needs+8+characters.");
-  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order","setup-admin","demo"];
+  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order","setup-admin","demo","rules","refund","security"];
   if (reserved.includes(username)) redirect("/signup?error=That+username+is+reserved.");
   const userId = id();
   const ok = await mutateDb((db) => {

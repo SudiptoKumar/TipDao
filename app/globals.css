@@ -591,3 +591,45 @@ input,select,textarea,.amountTile,.chip{border-color:#a3a3a3}
 .claimForm:focus-within,.followPill:focus-within,.usernameField:focus-within{outline-color:#a3e635}
 input:focus,select:focus,textarea:focus{outline-color:#a3e635}
 }
+
+/* v7 footer Lime Sharp premium */
+.footer{background:#0a0a0a;color:#d4d4d4;border-top:6px solid #a3e635;padding:36px 0 20px;margin-top:56px}
+.footerTop{display:grid;gap:20px;padding-bottom:24px;border-bottom:1px solid #333}
+.footerBrand .wordmark{color:#fff;font-size:26px}
+.footerBrand p{max-width:520px;margin:12px 0 16px;color:#d4d4d4;line-height:1.55}
+.footerBrand p span{color:#a3e635;font-weight:700}
+.footerPay{display:flex;gap:8px;flex-wrap:wrap}
+.footerPay span{border:1.5px solid #525252;border-radius:7px;padding:7px 12px;color:#fff;font-weight:850;background:#171717}
+.footerCta{background:#a3e635;color:#0a0a0a;border:2px solid #a3e635;border-radius:8px;padding:18px;display:grid;gap:6px;align-content:center}
+.footerCta strong{font-size:26px;line-height:1.05;letter-spacing:-.03em}
+.footerCta span{font-weight:700}
+.footerClaim{margin-top:8px;background:#0a0a0a;color:#a3e635!important;border:2px solid #0a0a0a;border-radius:7px;min-height:50px;display:flex;align-items:center;justify-content:center;font-weight:900;padding:0 18px}
+.footerClaim:hover{background:#fff;color:#0a0a0a!important}
+.footerLedger{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #404040;border-radius:8px;overflow:hidden;margin:20px 0}
+.footerLedger div{padding:14px 16px;background:#111;display:grid;gap:2px}
+.footerLedger div:nth-child(odd){border-right:1px solid #333}
+.footerLedger div:nth-child(-n+2){border-bottom:1px solid #333}
+.footerLedger strong{color:#a3e635;font-size:24px;line-height:1}
+.footerLedger span{color:#d4d4d4;font-size:13px;font-weight:650}
+.footerGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:4px 0 20px}
+.footer h3{color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin:0 0 12px}
+.footer ul{gap:0}
+.footer li a{min-height:40px;display:flex;align-items:center;color:#e5e5e5;font-weight:650}
+.footer a:hover{color:#a3e635}
+.footerTrust{grid-column:1/-1;border-top:1px solid #333;padding-top:16px}
+.footerTrust p{margin:0;color:#d4d4d4;line-height:1.55;max-width:560px}
+.footerBottom{border-top:1px solid #333;margin:0;padding-top:16px;color:#a3a3a3;font-weight:700}
+@media(min-width:768px){
+.footerTop{grid-template-columns:1.35fr .85fr;align-items:stretch}
+.footerLedger{grid-template-columns:repeat(4,1fr)}
+.footerLedger div{border-bottom:0!important}
+.footerLedger div:not(:last-child){border-right:1px solid #333}
+.footerGrid{grid-template-columns:1fr 1fr 1.4fr}
+.footerTrust{grid-column:auto;border-top:0;border-left:1px solid #333;padding:0 0 0 20px}
+}
+
+.legalCard{display:grid;gap:10px;line-height:1.65}
+.legalCard h2{font-size:19px;margin:14px 0 0;letter-spacing:-.02em}
+.legalCard h2:first-child{margin-top:0}
+.legalCard p{margin:0;color:var(--muted)}
+.legalCard a{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:#a3e635;text-decoration-thickness:3px}
