@@ -7,18 +7,20 @@ import PaymentFields from "@/components/PaymentFields";
 import SupportCard from "@/components/SupportCard";
 import { formatBDT } from "@/lib/money";
 import { sha256 } from "@/lib/auth";
+import { demoCreator, demoPosts, demoProducts, isDemoUsername } from "@/lib/demo";
 export const dynamic = "force-dynamic";
 export default async function CreatorPage({ params, searchParams }: { params: Promise<{ username: string }>; searchParams: Promise<{ error?: string; followed?: string; memberEmail?: string; memberCode?: string; tab?: string }> }) {
   const { username } = await params; const q = await searchParams;
   const db = await readDb();
-  const creator = db.creators.find((c) => c.username === username.toLowerCase());
+  const preview = isDemoUsername(username);
+  const creator = preview ? demoCreator : db.creators.find((c) => c.username === username.toLowerCase());
   if (!creator || creator.blocked) notFound();
   const tab = ["support", "shop", "posts", "membership"].includes(q.tab || "") ? q.tab! : "support";
-  const products = db.products.filter((p) => p.creatorUsername === creator.username && p.active);
-  const posts = db.posts.filter((p) => p.creatorUsername === creator.username);
-  const wall = db.payments.filter((p) => p.creatorUsername === creator.username && p.status === "approved" && p.showOnWall && p.kind === "support");
-  const followers = db.follows.filter((f) => f.creatorUsername === creator.username).length;
-  const member = q.memberEmail && q.memberCode ? db.memberships.some((m) => m.creatorUsername === creator.username && m.email === q.memberEmail!.toLowerCase() && m.accessCodeHash === sha256(q.memberCode!.toUpperCase()) && new Date(m.expiresAt) > new Date()) : false;
+  const products = preview ? demoProducts : db.products.filter((p) => p.creatorUsername === creator.username && p.active);
+  const posts = preview ? demoPosts : db.posts.filter((p) => p.creatorUsername === creator.username);
+  const wall = preview ? [] : db.payments.filter((p) => p.creatorUsername === creator.username && p.status === "approved" && p.showOnWall && p.kind === "support");
+  const followers = preview ? 0 : db.follows.filter((f) => f.creatorUsername === creator.username).length;
+  const member = !preview && q.memberEmail && q.memberCode ? db.memberships.some((m) => m.creatorUsername === creator.username && m.email === q.memberEmail!.toLowerCase() && m.accessCodeHash === sha256(q.memberCode!.toUpperCase()) && new Date(m.expiresAt) > new Date()) : false;
   const tabs = [["support", "Support"], ["shop", "Shop"], ["posts", "Posts"], ["membership", "Membership"]] as const;
   return <div className="container">
     <div className="creatorHero">
@@ -32,12 +34,12 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
         </div>
         <div className="identityActions">
           <Link className="button" href={"/" + creator.username + "?tab=support"}><Heart size={16} aria-hidden="true" /> Support</Link>
-          <form className="followPill" action={followCreator}>
+          {preview ? <p className="badge demo">Demo page preview only</p> : <form className="followPill" action={followCreator}>
             <input type="hidden" name="creatorUsername" value={creator.username} />
             <label className="small" htmlFor="followEmail" style={{position:"absolute",left:-9999}}>Email to follow {creator.displayName}</label>
             <input id="followEmail" name="email" type="email" autoComplete="email" required placeholder="Email to follow" />
             <button className="button secondary" type="submit"><UserPlus size={16} aria-hidden="true" /> Follow</button>
-          </form>
+          </form>}
         </div>
       </section>
     </div>
@@ -48,7 +50,7 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
     </nav>
 
     {tab === "support" && <>
-      <SupportCard username={creator.username} displayName={creator.displayName} settings={db.settings} />
+      <SupportCard username={creator.username} displayName={creator.displayName} settings={db.settings} preview={preview} />
       <section className="section">
         <div className="sectionHead"><p className="eyebrow">Supporter wall</p><h2>Recent supporters</h2><p>Approved featured messages from people who supported {creator.displayName}.</p></div>
         {wall.length === 0 ? <div className="emptyState"><div className="iconBadge"><Heart size={24} aria-hidden="true" /></div><h3>No supporter message yet</h3><p>Be the first to send support with a featured message.</p></div>
@@ -63,13 +65,13 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
         <span className="productThumb"><Download size={24} aria-hidden="true" /></span>
         <h3>{p.title}</h3><p>{p.description}</p>
         <div className="priceRow"><span className="price">{formatBDT(p.price)}</span><span className="badge">Digital delivery</span></div>
-        <details><summary>Buy this product</summary>
+        {preview ? <p><span className="badge demo">Demo page</span> <span className="small">Preview only. Buying is disabled.</span></p> : <details><summary>Buy this product</summary>
           <form className="stack" action={submitPayment} style={{marginTop:12}}>
             <input type="hidden" name="creatorUsername" value={creator.username} /><input type="hidden" name="kind" value="product" /><input type="hidden" name="productId" value={p.id} />
             <PaymentFields settings={db.settings} />
             <button className="button big full" type="submit">Buy for {formatBDT(p.price)}</button>
           </form>
-        </details>
+        </details>}
       </article>)}</div>}
     </section>}
 
@@ -88,11 +90,11 @@ export default async function CreatorPage({ params, searchParams }: { params: Pr
         <div className="iconBadge"><Crown size={24} aria-hidden="true" /></div>
         <h2 style={{marginTop:12}}>{creator.membershipTitle}</h2>
         <p className="muted">30-day membership pass for <strong>{formatBDT(creator.membershipPrice)}</strong>. Manual renewal. After approval, your order page shows a member access code.</p>
-        <form className="stack" action={submitPayment}>
+        {preview ? <p className="emptyState"><span className="badge demo">Demo page</span> Preview only. Membership buying is disabled. Do not send money.</p> : <form className="stack" action={submitPayment}>
           <input type="hidden" name="creatorUsername" value={creator.username} /><input type="hidden" name="kind" value="membership" />
           <PaymentFields settings={db.settings} />
           <button className="button big full" type="submit">Buy membership for {formatBDT(creator.membershipPrice)}</button>
-        </form>
+        </form>}
         <form className="stack" method="get" style={{marginTop:32}}>
           <input type="hidden" name="tab" value="posts" />
           <h3>Already a member?</h3>

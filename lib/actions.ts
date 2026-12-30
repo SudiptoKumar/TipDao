@@ -7,6 +7,7 @@ import { isAdminEmail, canSetupFirstAdmin } from "./admin";
 import { splitPayment, estimateGatewayCost, canRequestPayout } from "./money";
 import { creatorBalance } from "./balance";
 import type { Method, PaymentKind } from "./types";
+import { isDemoUsername } from "./demo";
 const s = (fd: FormData, k: string) => String(fd.get(k) || "").trim();
 const n = (fd: FormData, k: string) => { const v = Number(fd.get(k) || 0); return Number.isFinite(v) ? v : 0; };
 const method = (v: string): Method => (v === "nagad" || v === "rocket" ? v : "bkash");
@@ -18,7 +19,7 @@ export async function signup(fd: FormData) {
   const username = s(fd, "username").toLowerCase().replace(/[^a-z0-9_]/g, "");
   const displayName = s(fd, "displayName");
   if (!email.includes("@") || password.length < 8 || username.length < 3 || !displayName) redirect("/signup?error=Check+all+fields.+Password+needs+8+characters.");
-  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order","setup-admin"];
+  const reserved = ["admin","dashboard","login","signup","explore","terms","privacy","api","download","order","setup-admin","demo"];
   if (reserved.includes(username)) redirect("/signup?error=That+username+is+reserved.");
   const userId = id();
   const ok = await mutateDb((db) => {
@@ -111,7 +112,8 @@ export async function requestPayout(fd: FormData) {
   redirect(result ? "/dashboard?error=" + encodeURIComponent(result) : "/dashboard?saved=1");
 }
 export async function submitPayment(fd: FormData) {
-  const username = s(fd, "creatorUsername"); const kind = (s(fd, "kind") || "support") as PaymentKind;
+  const username = s(fd, "creatorUsername").toLowerCase();
+  if (isDemoUsername(username)) redirect("/demo?error=" + encodeURIComponent("Demo page preview only. Support submission is disabled. Do not send money.")); const kind = (s(fd, "kind") || "support") as PaymentKind;
   const token = crypto.randomBytes(24).toString("hex");
   let paymentId = ""; let error = "";
   await mutateDb((db) => {
@@ -136,7 +138,8 @@ export async function submitPayment(fd: FormData) {
   redirect("/order/" + paymentId + "?token=" + token);
 }
 export async function followCreator(fd: FormData) {
-  const username = s(fd, "creatorUsername"); const email = s(fd, "email").toLowerCase();
+  const username = s(fd, "creatorUsername").toLowerCase();
+  if (isDemoUsername(username)) redirect("/demo?error=" + encodeURIComponent("Demo page preview only. Following is disabled.")); const email = s(fd, "email").toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect("/" + username + "?error=" + encodeURIComponent("Enter a valid email to follow."));
   await mutateDb((db) => { if (!db.follows.some((f) => f.creatorUsername === username && f.email === email)) db.follows.unshift({ id: id(), creatorUsername: username, email, createdAt: nowIso() }); });
   redirect("/" + username + "?followed=1");
